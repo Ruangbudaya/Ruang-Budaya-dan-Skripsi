@@ -1,14 +1,482 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Digital — Ruang Koleksi Budaya, Nusantara, dan Skripsi | Grahatama Pustaka DPAD DIY</title>
+  
+  <!-- Google Fonts: Playfair Display (Editorial/Heritage) & Plus Jakarta Sans (Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons untuk konsistensi ikon perpustakaan & literasi -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            heritage: {
+              brown: '#3E2723',      // Cokelat tua utama
+              brownDark: '#261613',  // Cokelat kayu jati gelap
+              brownLight: '#5D4037', // Cokelat hangat
+              green: '#1B4332',      // Hijau tua keraton
+              greenLight: '#2D6A4F', // Hijau daun
+              gold: '#C59B27',       // Emas lembut
+              goldLight: '#E6C260',  // Emas terang aksen
+              cream: '#FAF6EE',      // Cream latar
+              ivory: '#FFFDF9',      // Putih gading
+              sand: '#EFE7D6',       // Krem garis/batas
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'heritage': '0 10px 30px -10px rgba(62, 39, 35, 0.12)',
+            'gold': '0 8px 24px -6px rgba(197, 155, 39, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ornamen halus latar belakang bertema manuskrip & motif kawung/sulur Jawa */
+    .bg-heritage-pattern {
+      background-color: #FAF6EE;
+      background-image: radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(62, 39, 35, 0.06) 1px, #FAF6EE 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .bg-hero-batik {
+      background: linear-gradient(135deg, #261613 0%, #3E2723 55%, #1B4332 100%);
+      position: relative;
+    }
+
+    /* Transisi halus antar tampilan */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar elegan */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF6EE; }
+    ::-webkit-scrollbar-thumb { background: #C5B49A; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5D4037; }
+
+    /* Rich Text Editor styling */
+    .editor-content:empty:before {
+      content: attr(data-placeholder);
+      color: #9CA3AF;
+      pointer-events: none;
+    }
+    .editor-content ul { list-style-type: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+    .editor-content ol { list-style-type: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
+    .editor-content h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0 0.25rem; }
+    .editor-content a { color: #1B4332; text-decoration: underline; }
+    .editor-content img { max-width: 100%; border-radius: 0.75rem; margin: 0.75rem 0; }
+  </style>
+</head>
+
+<body class="bg-heritage-pattern text-heritage-brown font-sans antialiased min-h-screen flex flex-col selection:bg-heritage-gold/30 selection:text-heritage-brownDark">
+
+  <!-- TOAST / MESSAGE BOX SYSTEM -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MODAL KONFIRMASI KUSTOM -->
+  <div id="confirm-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-heritage-brownDark/60 backdrop-blur-sm p-4">
+    <div class="bg-heritage-ivory border border-heritage-sand rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+          <i class="ph-duotone ph-warning-circle text-2xl"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-title" class="font-serif text-lg font-bold text-heritage-brownDark">Konfirmasi Tindakan</h3>
+          <p id="confirm-message" class="text-sm text-heritage-brownLight mt-1 leading-relaxed">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-heritage-brownLight hover:bg-heritage-sand/60 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-700 text-white hover:bg-red-800 shadow-sm transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL KOLEKSI -->
+  <div id="detail-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-heritage-brownDark/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div id="detail-modal-card" class="bg-heritage-ivory border border-heritage-gold/40 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in my-auto">
+      <div class="px-6 py-4 bg-heritage-cream border-b border-heritage-sand flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="detail-modal-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-heritage-green text-white shrink-0">Detail Koleksi</span>
+          <h3 id="detail-modal-header" class="font-serif font-bold text-heritage-brownDark truncate text-base sm:text-lg">Informasi Lengkap</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-white border border-heritage-sand text-heritage-brown hover:bg-heritage-brown hover:text-white flex items-center justify-center transition shrink-0" aria-label="Tutup">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm sm:text-base"></div>
+    </div>
+  </div>
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <div class="bg-heritage-brownDark text-heritage-cream/90 text-xs border-b border-heritage-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i class="ph-fill ph-bank text-heritage-gold text-sm"></i>
+        <span class="font-medium tracking-wide">Balai Layanan Perpustakaan — Dinas Perpustakaan dan Arsip Daerah (DPAD) DIY</span>
+      </div>
+      <div class="flex items-center gap-4 text-heritage-cream/75">
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i class="ph ph-map-pin text-heritage-gold"></i> Grahatama Pustaka, Yogyakarta
+        </span>
+        <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-heritage-green/60 text-emerald-200 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="sync-status-text">Terhubung ke Google Sheets</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & MAIN NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-heritage-ivory/95 backdrop-blur-md border-b border-heritage-sand shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <a href="#/beranda" onclick="navigateTo('beranda')" class="flex items-center gap-3.5 group min-w-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-heritage-brown to-heritage-green p-0.5 shadow-gold shrink-0 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[14px] bg-heritage-brownDark flex items-center justify-center relative overflow-hidden">
+              <svg class="w-7 h-7 text-heritage-gold" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 3L25 14L21 25H11L7 14L16 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M16 7V25M12 15C13.5 13.5 15 13.5 16 15C17 13.5 18.5 13.5 20 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M6 27.5H26" stroke="#E6C260" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-heritage-green truncate">Grahatama Pustaka • DPAD DIY</p>
+            <h1 class="font-serif font-bold text-sm sm:text-base lg:text-[17px] text-heritage-brownDark leading-tight truncate">
+              Ruang Koleksi Budaya, Nusantara &amp; Skripsi
+            </h1>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1">
+          <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Beranda</button>
+          <button data-nav="katalog" onclick="navigateTo('katalog')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Katalog</button>
+          <button data-nav="profil" onclick="navigateTo('profil')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Profil Ruang</button>
+          <button data-nav="video" onclick="navigateTo('video')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Video Profil</button>
+          <button data-nav="ebook" onclick="navigateTo('ebook')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">E-book</button>
+          <button data-nav="pathfinder" onclick="navigateTo('pathfinder')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Pathfinder</button>
+          <button data-nav="resensi" onclick="navigateTo('resensi')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Resensi</button>
+          <button data-nav="tatatertib" onclick="navigateTo('tatatertib')" class="nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold transition">Tata Tertib</button>
+          <button id="desktop-add-koleksi-btn" onclick="openQuickAddKoleksi()" class="hidden ml-1 px-3 py-2 rounded-xl text-[13px] font-bold bg-heritage-green text-white hover:bg-heritage-greenLight shadow-sm items-center gap-1.5 transition" title="Tambah Koleksi Baru (Khusus Pustakawan)">
+            <i class="ph-bold ph-plus-circle"></i>
+            <span>Tambah Koleksi</span>
+          </button>
+          <button id="desktop-admin-btn" data-nav="admin" onclick="navigateTo('admin')" class="ml-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold bg-heritage-brown text-heritage-ivory hover:bg-heritage-brownDark shadow-sm flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-lock-key"></i>
+            <span id="desktop-admin-label">Login Admin</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-heritage-cream border border-heritage-sand text-heritage-brown hover:bg-heritage-sand/60 transition" aria-label="Buka Menu">
+          <i id="mobile-menu-icon" class="ph ph-list text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-heritage-ivory border-t border-heritage-sand px-4 pt-3 pb-5 shadow-xl">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-house text-lg"></i> Beranda</button>
+        <button data-nav="katalog" onclick="navigateTo('katalog')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-books text-lg"></i> Katalog</button>
+        <button data-nav="profil" onclick="navigateTo('profil')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-buildings text-lg"></i> Profil Ruang</button>
+        <button data-nav="video" onclick="navigateTo('video')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-video-camera text-lg"></i> Video Profil</button>
+        <button data-nav="ebook" onclick="navigateTo('ebook')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-book-open-text text-lg"></i> E-book</button>
+        <button data-nav="pathfinder" onclick="navigateTo('pathfinder')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-compass text-lg"></i> Pathfinder</button>
+        <button data-nav="resensi" onclick="navigateTo('resensi')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-article text-lg"></i> Resensi</button>
+        <button data-nav="tatatertib" onclick="navigateTo('tatatertib')" class="nav-btn-mobile flex items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold text-left"><i class="ph-duotone ph-scroll text-lg"></i> Tata Tertib</button>
+        <button id="mobile-add-koleksi-btn" onclick="openQuickAddKoleksi()" class="hidden items-center gap-2 px-3.5 py-3 rounded-xl text-sm font-bold text-left bg-heritage-green text-white"><i class="ph-bold ph-plus-circle text-lg"></i> Tambah Koleksi</button>
+        <button id="mobile-admin-btn" data-nav="admin" onclick="navigateTo('admin')" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3.5 py-3 rounded-xl text-sm font-semibold bg-heritage-brown text-white"><i class="ph-bold ph-lock-key"></i> <span id="mobile-admin-label">Login Admin</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="flex-1">
+    <!-- 1. BERANDA -->
+    <section id="page-beranda" class="page-section hidden fade-in">
+      <div class="bg-hero-batik text-heritage-ivory overflow-hidden border-b-4 border-heritage-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+          <div class="max-w-3xl relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heritage-gold/20 border border-heritage-gold/40 text-heritage-goldLight text-xs font-semibold tracking-wider uppercase mb-5">
+              <i class="ph-fill ph-sparkle"></i>
+              <span>Grahatama Pustaka • Balai Layanan Perpustakaan DPAD DIY</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+              Ruang Koleksi Budaya, Nusantara, dan Skripsi
+            </h2>
+            <p class="mt-5 text-base sm:text-lg text-heritage-cream/90 leading-relaxed font-normal">
+              "Ruang Koleksi Budaya, Nusantara, dan Skripsi di Grahatama Pustaka Balai Layanan Perpustakaan DPAD DIY adalah layanan ruang baca khusus yang menghimpun dan melestarikan bahan pustaka tentang kebudayaan (khususnya Jawa dan Yogyakarta), kekayaan wawasan kebangsaan Nusantara, serta karya tulis ilmiah akhir perguruan tinggi (skripsi, tesis, dan disertasi) sebagai rujukan riset serta pengembangan ilmu pengetahuan bagi pemustaka."
+            </p>
+            <form onsubmit="handleHeroSearch(event)" class="mt-8 bg-heritage-ivory p-2 rounded-2xl shadow-2xl border border-heritage-gold/50 flex flex-col sm:flex-row gap-2">
+              <div class="flex-1 flex items-center px-3.5 gap-2.5">
+                <i class="ph ph-magnifying-glass text-heritage-brownLight text-xl"></i>
+                <input id="hero-search-input" type="text" placeholder="Cari judul buku budaya, wawasan Nusantara, atau skripsi..." class="w-full py-2.5 bg-transparent text-heritage-brownDark placeholder-heritage-brownLight/60 focus:outline-none text-sm sm:text-base" />
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-green hover:bg-heritage-greenLight text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-md">
+                <span>Telusuri Katalog</span>
+                <i class="ph-bold ph-arrow-right"></i>
+              </button>
+            </form>
+            <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5"><div class="text-xs text-heritage-goldLight font-medium">Koleksi Katalog</div><div id="stat-home-katalog" class="font-serif text-2xl font-bold text-white mt-0.5">—</div></div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5"><div class="text-xs text-heritage-goldLight font-medium">E-book Digital</div><div id="stat-home-ebook" class="font-serif text-2xl font-bold text-white mt-0.5">—</div></div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5"><div class="text-xs text-heritage-goldLight font-medium">Panduan Pathfinder</div><div id="stat-home-pathfinder" class="font-serif text-2xl font-bold text-white mt-0.5">—</div></div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5"><div class="text-xs text-heritage-goldLight font-medium">Ulasan Resensi</div><div id="stat-home-resensi" class="font-serif text-2xl font-bold text-white mt-0.5">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-heritage-green">Layanan &amp; Sumber Pengetahuan</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-heritage-brownDark mt-1">Jelajahi Khazanah Literasi</h3>
+          <p class="text-sm sm:text-base text-heritage-brownLight mt-2">Akses terpadu katalog fisik, bahan bacaan digital interaktif, panduan riset tematik, serta ulasan buku pilihan.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-7 shadow-heritage hover:border-heritage-gold transition group">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-heritage-brown flex items-center justify-center mb-5 group-hover:bg-heritage-brown group-hover:text-heritage-gold transition"><i class="ph-duotone ph-scroll text-2xl"></i></div>
+            <h4 class="font-serif text-xl font-bold text-heritage-brownDark">Koleksi Budaya Jawa &amp; DIY</h4>
+            <p class="text-sm text-heritage-brownLight mt-2.5 leading-relaxed">Menghimpun literatur sejarah Keraton Yogyakarta, adat istiadat, kesenian tradisional, sastra Jawa, arsitektur, hingga kajian warisan budaya takbenda.</p>
+          </div>
+          <div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-7 shadow-heritage hover:border-heritage-gold transition group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-heritage-green flex items-center justify-center mb-5 group-hover:bg-heritage-green group-hover:text-white transition"><i class="ph-duotone ph-globe-hemisphere-east text-2xl"></i></div>
+            <h4 class="font-serif text-xl font-bold text-heritage-brownDark">Wawasan Nusantara</h4>
+            <p class="text-sm text-heritage-brownLight mt-2.5 leading-relaxed">Referensi kebangsaan, etnografi, keragaman bahasa, sejarah daerah seluruh Indonesia, serta khazanah pemikiran kebudayaan Nusantara.</p>
+          </div>
+          <div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-7 shadow-heritage hover:border-heritage-gold transition group">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-heritage-brown flex items-center justify-center mb-5 group-hover:bg-heritage-brown group-hover:text-heritage-gold transition"><i class="ph-duotone ph-graduation-cap text-2xl"></i></div>
+            <h4 class="font-serif text-xl font-bold text-heritage-brownDark">Karya Ilmiah (Skripsi, Tesis, Disertasi)</h4>
+            <p class="text-sm text-heritage-brownLight mt-2.5 leading-relaxed">Repositori karya tulis akhir mahasiswa dan peneliti berbagai perguruan tinggi sebagai sumber rujukan akademik terverifikasi untuk baca di tempat.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button onclick="navigateTo('katalog')" class="text-left bg-heritage-brownDark text-heritage-ivory rounded-2xl p-6 hover:-translate-y-1 transition shadow-heritage flex flex-col justify-between">
+            <div><i class="ph-duotone ph-magnifying-glass text-3xl text-heritage-gold"></i><h5 class="font-serif text-lg font-bold mt-4">Katalog Digital</h5><p class="text-xs text-heritage-cream/80 mt-1.5">Cari koleksi berdasarkan Judul atau Nomor Panggil secara real-time.</p></div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-heritage-goldLight">Buka Katalog <i class="ph-bold ph-arrow-right"></i></span>
+          </button>
+          <button onclick="navigateTo('ebook')" class="text-left bg-heritage-ivory border border-heritage-sand rounded-2xl p-6 hover:-translate-y-1 hover:border-heritage-gold transition shadow-heritage flex flex-col justify-between">
+            <div><i class="ph-duotone ph-book-open-text text-3xl text-heritage-green"></i><h5 class="font-serif text-lg font-bold text-heritage-brownDark mt-4">Rak E-book</h5><p class="text-xs text-heritage-brownLight mt-1.5">Baca publikasi digital dan flipbook interaktif langsung dari browser.</p></div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-heritage-green">Lihat E-book <i class="ph-bold ph-arrow-right"></i></span>
+          </button>
+          <button onclick="navigateTo('pathfinder')" class="text-left bg-heritage-ivory border border-heritage-sand rounded-2xl p-6 hover:-translate-y-1 hover:border-heritage-gold transition shadow-heritage flex flex-col justify-between">
+            <div><i class="ph-duotone ph-compass text-3xl text-heritage-brown"></i><h5 class="font-serif text-lg font-bold text-heritage-brownDark mt-4">Pathfinder</h5><p class="text-xs text-heritage-brownLight mt-1.5">Panduan penelusuran sumber informasi tematik untuk riset Anda.</p></div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-heritage-brown">Telusuri Pathfinder <i class="ph-bold ph-arrow-right"></i></span>
+          </button>
+          <button onclick="navigateTo('resensi')" class="text-left bg-heritage-ivory border border-heritage-sand rounded-2xl p-6 hover:-translate-y-1 hover:border-heritage-gold transition shadow-heritage flex flex-col justify-between">
+            <div><i class="ph-duotone ph-newspaper text-3xl text-heritage-green"></i><h5 class="font-serif text-lg font-bold text-heritage-brownDark mt-4">Ruang Resensi</h5><p class="text-xs text-heritage-brownLight mt-1.5">Ulasan mendalam dan rekomendasi bacaan pilihan dari pustakawan.</p></div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-heritage-green">Baca Resensi <i class="ph-bold ph-arrow-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATALOG -->
+    <section id="page-katalog" class="page-section hidden fade-in">
+      <div class="bg-heritage-brownDark text-heritage-ivory border-b-4 border-heritage-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-heritage-goldLight">Pangkalan Data Koleksi Terintegrasi</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">KATALOG KOLEKSI</h2>
+            <p class="mt-2 text-sm sm:text-base text-heritage-cream/85 max-w-2xl">Telusuri koleksi budaya, wawasan Nusantara, dan karya ilmiah melalui katalog digital Ruang Koleksi Budaya, Nusantara, dan Skripsi.</p>
+          </div>
+          <button onclick="syncModuleData('katalog', true)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-heritage-ivory flex items-center gap-2 transition">
+            <i class="ph-bold ph-arrows-clockwise"></i> <span>Segarkan Data</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-5 sm:p-7 shadow-heritage mb-8">
+          <form onsubmit="executeCatalogSearch(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="search-katalog-judul" class="block text-xs font-bold uppercase tracking-wider text-heritage-brown mb-1.5">1. Pencarian Berdasarkan Judul</label>
+                <div class="relative">
+                  <i class="ph ph-book-bookmark absolute left-3.5 top-1/2 -translate-y-1/2 text-heritage-brownLight text-lg"></i>
+                  <input id="search-katalog-judul" type="text" placeholder="Ketik kata kunci atau sebagian judul koleksi..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-heritage-cream border border-heritage-sand focus:border-heritage-green focus:bg-white focus:outline-none text-sm text-heritage-brownDark transition" />
+                </div>
+              </div>
+              <div>
+                <label for="search-katalog-call" class="block text-xs font-bold uppercase tracking-wider text-heritage-brown mb-1.5">2. Pencarian Berdasarkan Nomor Panggil</label>
+                <div class="relative">
+                  <i class="ph ph-barcode absolute left-3.5 top-1/2 -translate-y-1/2 text-heritage-brownLight text-lg"></i>
+                  <input id="search-katalog-call" type="text" placeholder="Contoh: 398.2 / 959.8 / SKR..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-heritage-cream border border-heritage-sand focus:border-heritage-green focus:bg-white focus:outline-none text-sm text-heritage-brownDark transition" />
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-heritage-sand/70">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-green hover:bg-heritage-greenLight text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition"><i class="ph-bold ph-magnifying-glass"></i><span>Cari</span></button>
+                <button type="button" onclick="resetCatalogSearch()" class="px-4 py-2.5 rounded-xl bg-heritage-cream hover:bg-heritage-sand/70 border border-heritage-sand text-heritage-brown font-semibold text-sm flex items-center gap-2 transition"><i class="ph-bold ph-arrow-counter-clockwise"></i><span>Reset</span></button>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <div class="flex items-center gap-2">
+                  <label for="sort-katalog" class="text-heritage-brownLight font-medium">Urutkan:</label>
+                  <select id="sort-katalog" onchange="renderCatalogTable()" class="px-3 py-2 rounded-xl bg-heritage-cream border border-heritage-sand text-heritage-brownDark font-medium focus:outline-none">
+                    <option value="default">Urutan Asli Database</option>
+                    <option value="title-asc">Judul (A – Z)</option>
+                    <option value="title-desc">Judul (Z – A)</option>
+                    <option value="call-asc">Nomor Panggil (A – Z)</option>
+                    <option value="call-desc">Nomor Panggil (Z – A)</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="perpage-katalog" class="text-heritage-brownLight font-medium">Tampil:</label>
+                  <select id="perpage-katalog" onchange="changeCatalogPerPage()" class="px-3 py-2 rounded-xl bg-heritage-cream border border-heritage-sand text-heritage-brownDark font-medium focus:outline-none">
+                    <option value="15">15 baris</option>
+                    <option value="30">30 baris</option>
+                    <option value="50">50 baris</option>
+                    <option value="100">100 baris</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+          <div id="katalog-result-count" class="text-sm font-semibold text-heritage-brownDark">Memuat data katalog...</div>
+          <div id="katalog-sheet-info" class="text-xs text-heritage-brownLight"></div>
+        </div>
+        <div id="katalog-table-wrapper" class="bg-heritage-ivory border border-heritage-sand rounded-3xl shadow-heritage overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr id="katalog-thead-row" class="bg-heritage-cream border-b border-heritage-sand text-xs font-bold uppercase text-heritage-brown"></tr></thead>
+              <tbody id="katalog-tbody" class="divide-y divide-heritage-sand/60 text-sm"></tbody>
+            </table>
+          </div>
+          <div id="katalog-pagination" class="px-5 py-4 bg-heritage-cream/70 border-t border-heritage-sand flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="katalog-page-info" class="text-xs text-heritage-brownLight"></div>
+            <div id="katalog-page-buttons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3–8. HALAMAN PEMUSTAKA LAIN -->
+    <section id="page-profil" class="page-section hidden fade-in"><div class="max-w-7xl mx-auto px-4 py-12"><div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-8 shadow-heritage"><h2 class="font-serif text-3xl font-bold text-heritage-brownDark">Profil Ruang</h2><p class="mt-3 text-sm text-heritage-brownLight leading-relaxed">Ruang Koleksi Budaya, Nusantara, dan Skripsi — Grahatama Pustaka Balai Layanan Perpustakaan DPAD DIY.</p></div></div></section>
+    <section id="page-video" class="page-section hidden fade-in"><div class="max-w-5xl mx-auto px-4 py-12"><div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-6 shadow-heritage"><div class="relative w-full overflow-hidden rounded-2xl bg-black" style="padding-top:56.25%;"><iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/FZO-uHUlDOs" allowfullscreen></iframe></div></div></div></section>
+    <section id="page-ebook" class="page-section hidden fade-in"><div class="max-w-7xl mx-auto px-4 py-10"><div class="flex gap-3 mb-6"><input id="search-ebook" oninput="renderEbookGrid()" type="text" placeholder="Cari e-book..." class="flex-1 px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm" /><select id="filter-ebook-category" onchange="renderEbookGrid()" class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm"><option value="">Semua Kategori</option></select></div><div id="ebook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div></div></section>
+    <section id="page-pathfinder" class="page-section hidden fade-in"><div class="max-w-7xl mx-auto px-4 py-10"><div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6"><input id="search-pathfinder" oninput="renderPathfinderList()" placeholder="Cari pathfinder..." class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm" /><select id="filter-pathfinder-cat" onchange="renderPathfinderList()" class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm"><option value="">Semua Tema</option></select><select id="sort-pathfinder" onchange="renderPathfinderList()" class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm"><option value="newest">Terbaru</option><option value="alpha-asc">A–Z</option></select></div><div id="pathfinder-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div></div></section>
+    <section id="page-resensi" class="page-section hidden fade-in"><div class="max-w-7xl mx-auto px-4 py-10"><div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6"><input id="search-resensi" oninput="renderResensiList()" placeholder="Cari resensi..." class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm" /><select id="filter-resensi-cat" onchange="renderResensiList()" class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm"><option value="">Semua Kategori</option></select><select id="sort-resensi" onchange="renderResensiList()" class="px-4 py-2.5 rounded-xl bg-heritage-ivory border border-heritage-sand text-sm"><option value="newest">Terbaru</option><option value="alpha-asc">A–Z</option></select></div><div id="resensi-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div></div></section>
+    <section id="page-tatatertib" class="page-section hidden fade-in"><div class="max-w-6xl mx-auto px-4 py-12"><div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-8 shadow-heritage"><h2 class="font-serif text-3xl font-bold text-heritage-brownDark">Tata Tertib Pengunjung</h2><p class="mt-3 text-sm text-heritage-brownLight leading-relaxed">Koleksi skripsi, tesis, disertasi, dan rujukan khusus dibaca di tempat sesuai ketentuan Grahatama Pustaka DPAD DIY.</p></div></div></section>
+
+    <!-- 9. ADMIN -->
+    <section id="page-admin" class="page-section hidden fade-in">
+      <div id="admin-login-view" class="max-w-md mx-auto px-4 py-16">
+        <div class="bg-heritage-ivory border border-heritage-sand rounded-3xl p-8 shadow-heritage">
+          <h2 class="font-serif text-2xl font-bold text-heritage-brownDark text-center mb-5">Login Admin</h2>
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <input id="admin-username" type="text" required placeholder="Username" class="w-full px-4 py-3 rounded-xl bg-heritage-cream border border-heritage-sand text-sm" />
+            <input id="admin-password" type="password" required placeholder="Password" class="w-full px-4 py-3 rounded-xl bg-heritage-cream border border-heritage-sand text-sm" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-heritage-brown text-white font-semibold text-sm">Masuk ke Dashboard</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="admin-dashboard-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+          <aside class="lg:w-64 shrink-0">
+            <div class="bg-heritage-brownDark text-heritage-ivory rounded-3xl p-4 shadow-heritage">
+              <p id="admin-logged-user" class="font-serif font-bold text-base px-3 py-2 border-b border-white/10 mb-2">admin</p>
+              <nav class="space-y-1">
+                <button data-admin-tab="overview" onclick="switchAdminTab('overview')" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Dashboard</button>
+                <button data-admin-tab="katalog" onclick="switchAdminTab('katalog')" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Kelola Katalog</button>
+                <button onclick="handleAdminLogout()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-300 mt-2">Logout</button>
+              </nav>
+            </div>
+          </aside>
+
+          <div class="flex-1 min-w-0 space-y-6">
+            <div id="admin-panel-overview" class="admin-panel bg-heritage-ivory border border-heritage-sand rounded-3xl p-6 sm:p-8 shadow-heritage">
+              <h2 class="font-serif text-2xl font-bold text-heritage-brownDark">Ringkasan Sistem</h2>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+                <div class="p-4 rounded-2xl bg-heritage-cream border border-heritage-sand"><div class="text-xs font-bold">Katalog</div><div id="dash-count-katalog" class="font-serif text-2xl font-bold">0</div></div>
+                <div class="p-4 rounded-2xl bg-heritage-cream border border-heritage-sand"><div class="text-xs font-bold">E-book</div><div id="dash-count-ebook" class="font-serif text-2xl font-bold">0</div></div>
+                <div class="p-4 rounded-2xl bg-heritage-cream border border-heritage-sand"><div class="text-xs font-bold">Pathfinder</div><div id="dash-count-pathfinder" class="font-serif text-2xl font-bold">0</div></div>
+                <div class="p-4 rounded-2xl bg-heritage-cream border border-heritage-sand"><div class="text-xs font-bold">Resensi</div><div id="dash-count-resensi" class="font-serif text-2xl font-bold">0</div></div>
+              </div>
+            </div>
+
+            <div id="admin-panel-katalog" class="admin-panel hidden bg-heritage-ivory border border-heritage-sand rounded-3xl p-6 sm:p-8 shadow-heritage">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <div>
+                  <h2 class="font-serif text-2xl font-bold text-heritage-brownDark">Kelola Katalog Koleksi</h2>
+                  <p class="text-xs text-heritage-brownLight mt-1">Tambah koleksi baru dan sinkronkan dengan spreadsheet.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="toggleKatalogForm(true)" class="px-4 py-2.5 rounded-xl bg-heritage-brown text-white text-xs font-bold flex items-center gap-1.5"><i class="ph-bold ph-plus"></i> Tambah Koleksi Baru</button>
+                  <button type="button" onclick="syncModuleData('katalog', true)" class="px-4 py-2.5 rounded-xl bg-heritage-green text-white text-xs font-bold">Sinkronkan Spreadsheet</button>
+                </div>
+              </div>
+
+              <div id="katalog-form-container" class="hidden mb-6 p-6 rounded-2xl bg-heritage-cream border border-heritage-gold/50 space-y-4">
+                <div class="flex items-center justify-between border-b border-heritage-sand pb-3">
+                  <h3 class="font-serif text-lg font-bold text-heritage-brownDark">Tambah Koleksi Katalog Baru</h3>
+                  <button type="button" onclick="toggleKatalogForm(false)"><i class="ph-bold ph-x text-lg"></i></button>
+                </div>
+                <form onsubmit="saveKatalogForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="md:col-span-2"><label class="block text-xs font-bold uppercase mb-1">Judul *</label><input id="kat-input-judul" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm" /></div>
+                  <div><label class="block text-xs font-bold uppercase mb-1">Pengarang *</label><input id="kat-input-pengarang" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm" /></div>
+                  <div><label class="block text-xs font-bold uppercase mb-1">Nomor Panggil *</label><input id="kat-input-call" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm font-mono" /></div>
+                  <div><label class="block text-xs font-bold uppercase mb-1">Penerbit</label><input id="kat-input-penerbit" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm" /></div>
+                  <div><label class="block text-xs font-bold uppercase mb-1">Tahun</label><input id="kat-input-tahun" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm" /></div>
+                  <div class="md:col-span-2 flex justify-end gap-2">
+                    <button type="button" onclick="toggleKatalogForm(false)" class="px-4 py-2 rounded-xl border border-heritage-sand text-xs font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-heritage-green text-white text-xs font-bold">Simpan ke Katalog</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="admin-katalog-summary" class="text-sm font-medium mb-3"></div>
+              <div class="overflow-x-auto border border-heritage-sand rounded-2xl">
+                <table class="w-full text-left text-xs">
+                  <thead id="admin-katalog-thead" class="bg-heritage-cream border-b border-heritage-sand font-bold uppercase"></thead>
+                  <tbody id="admin-katalog-tbody" class="divide-y divide-heritage-sand/60"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER LENGKAP -->
   <footer class="bg-heritage-brownDark text-heritage-cream/85 border-t-4 border-heritage-gold mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
         <div class="md:col-span-5 space-y-3">
           <p class="text-xs font-bold uppercase tracking-widest text-heritage-goldLight">Grahatama Pustaka • DPAD DIY</p>
           <h3 class="font-serif text-xl font-bold text-white">Ruang Koleksi Budaya, Nusantara, dan Skripsi</h3>
-          <p class="text-xs text-heritage-cream/75 leading-relaxed">
-            Balai Layanan Perpustakaan — Dinas Perpustakaan dan Arsip Daerah (DPAD) Daerah Istimewa Yogyakarta. Melestarikan khazanah kebudayaan Jawa, wawasan Nusantara, dan karya tulis ilmiah.
-          </p>
+          <p class="text-xs text-heritage-cream/75 leading-relaxed">Balai Layanan Perpustakaan — Dinas Perpustakaan dan Arsip Daerah (DPAD) Daerah Istimewa Yogyakarta. Melestarikan khazanah kebudayaan Jawa, wawasan Nusantara, dan karya tulis ilmiah.</p>
         </div>
-
         <div class="md:col-span-4 space-y-2">
           <h4 class="font-serif font-bold text-white text-sm">Navigasi Layanan</h4>
           <div class="grid grid-cols-2 gap-1.5 text-xs">
@@ -22,23 +490,305 @@
             <button onclick="navigateTo('tatatertib')" class="text-left hover:text-heritage-goldLight transition">Tata Tertib</button>
           </div>
         </div>
-
         <div class="md:col-span-3 space-y-2 text-xs">
           <h4 class="font-serif font-bold text-white text-sm">Lokasi &amp; Jam Layanan</h4>
-          <p class="text-heritage-cream/75 flex items-start gap-2">
-            <i class="ph-fill ph-map-pin text-heritage-gold text-base shrink-0 mt-0.5"></i>
-            <span>Gedung Grahatama Pustaka, Jl. Janti, Banguntapan, Bantul, DIY 55198</span>
-          </p>
-          <p class="text-heritage-cream/75 flex items-start gap-2">
-            <i class="ph-fill ph-clock text-heritage-gold text-base shrink-0 mt-0.5"></i>
-            <span>Sesuai jam operasional layanan Grahatama Pustaka DPAD DIY</span>
-          </p>
+          <p class="text-heritage-cream/75 flex items-start gap-2"><i class="ph-fill ph-map-pin text-heritage-gold text-base shrink-0 mt-0.5"></i><span>Gedung Grahatama Pustaka, Jl. Janti, Banguntapan, Bantul, DIY 55198</span></p>
+          <p class="text-heritage-cream/75 flex items-start gap-2"><i class="ph-fill ph-clock text-heritage-gold text-base shrink-0 mt-0.5"></i><span>Sesuai jam operasional layanan Grahatama Pustaka DPAD DIY</span></p>
         </div>
       </div>
-
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-heritage-cream/65">
         <p>&copy; <span id="footer-year"></span> Ruang Koleksi Budaya, Nusantara, dan Skripsi — Grahatama Pustaka DPAD DIY.</p>
         <p>Terintegrasi dengan Pangkalan Data Katalog, Pathfinder &amp; Resensi.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    const SPREADSHEET_CONFIG = {
+      katalog: { name: 'Google Spreadsheet Katalog', id: '1IXgWQpWWhLyOWTTeEdf55hEzR1UM0oNZChhFRH4QsoI' },
+      pathfinder: { name: 'Google Spreadsheet Pathfinder', id: '1NbEiRwvNnnOKxfJGG1rI-LSnlL4sDyypw7F_KElJmgo' },
+      resensi: { name: 'Google Spreadsheet Resensi', id: '1LrVfyIKSjederBu1xYscg0M4GFVX4eKgVwNOdwgawdM' }
+    };
+    const STORAGE_KEYS = {
+      KATALOG_CACHE: 'gp_rkbns_katalog_cache_v1',
+      KATALOG_LOCAL: 'gp_rkbns_katalog_local_v1',
+      EBOOKS: 'gp_rkbns_ebooks_v1',
+      ADMIN_CRED: 'gp_rkbns_admin_cred_v1',
+      ADMIN_SESSION: 'gp_rkbns_admin_session_v1'
+    };
+    const AppState = {
+      currentPage: 'beranda',
+      adminTab: 'overview',
+      katalog: { headers: [], sheetRows: [], localRows: [], rows: [], filteredRows: [], page: 1, perPage: 15, searchJudul: '', searchCall: '', columnMap: {} },
+      pathfinder: { sheetItems: [] },
+      resensi: { sheetItems: [] },
+      ebooks: []
+    };
+
+    function escapeHTML(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    }
+    async function sha256Hex(msg) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function showToast(message, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-heritage-green text-white' : type === 'error' ? 'bg-red-800 text-white' : type === 'warning' ? 'bg-amber-800 text-white' : 'bg-heritage-brownDark text-heritage-ivory';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium fade-in ${cls}`;
+      el.textContent = message;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function toggleMobileMenu() { document.getElementById('mobile-menu')?.classList.toggle('hidden'); }
+
+    function isAdminAuthenticated() {
+      const t = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
+      return Boolean(t && t.startsWith('rkbns_auth_'));
+    }
+    function updateAdminNavIndicator() {
+      const loggedIn = isAdminAuthenticated();
+      document.getElementById('desktop-admin-label').textContent = loggedIn ? 'Dashboard Admin' : 'Login Admin';
+      document.getElementById('mobile-admin-label').textContent = loggedIn ? 'Dashboard Admin' : 'Login Admin';
+      const dBtn = document.getElementById('desktop-add-koleksi-btn');
+      const mBtn = document.getElementById('mobile-add-koleksi-btn');
+      if (dBtn) { dBtn.classList.toggle('hidden', !loggedIn); dBtn.classList.toggle('inline-flex', loggedIn); }
+      if (mBtn) { mBtn.classList.toggle('hidden', !loggedIn); mBtn.classList.toggle('flex', loggedIn); }
+    }
+    function openQuickAddKoleksi() {
+      if (!isAdminAuthenticated()) { showToast('Silakan login sebagai pustakawan terlebih dahulu.', 'warning'); navigateTo('admin'); return; }
+      AppState.adminTab = 'katalog';
+      navigateTo('admin');
+      toggleKatalogForm(true);
+      setTimeout(() => document.getElementById('kat-input-judul')?.focus(), 100);
+    }
+    function toggleKatalogForm(show) {
+      document.getElementById('katalog-form-container')?.classList.toggle('hidden', !show);
+    }
+    function saveKatalogForm(e) {
+      e.preventDefault();
+      if (!isAdminAuthenticated()) return;
+      const judul = document.getElementById('kat-input-judul').value.trim();
+      const pengarang = document.getElementById('kat-input-pengarang').value.trim();
+      const callNum = document.getElementById('kat-input-call').value.trim();
+      const penerbit = document.getElementById('kat-input-penerbit').value.trim();
+      const tahun = document.getElementById('kat-input-tahun').value.trim();
+
+      const { headers, columnMap } = AppState.katalog;
+      const newRow = { _rowId: 'local_kat_' + Date.now(), _source: 'local' };
+      if (headers.length > 0) {
+        headers.forEach(h => (newRow[h] = ''));
+        if (columnMap.title) newRow[columnMap.title] = judul;
+        if (columnMap.author) newRow[columnMap.author] = pengarang;
+        if (columnMap.callNumber) newRow[columnMap.callNumber] = callNum;
+        if (columnMap.publisher) newRow[columnMap.publisher] = penerbit;
+        if (columnMap.year) newRow[columnMap.year] = tahun;
+      } else {
+        AppState.katalog.headers = ['Judul', 'Pengarang', 'Tahun', 'Penerbit', 'Nomor Panggil'];
+        AppState.katalog.columnMap = detectCatalogColumns(AppState.katalog.headers);
+        Object.assign(newRow, { Judul: judul, Pengarang: pengarang, Tahun: tahun, Penerbit: penerbit, 'Nomor Panggil': callNum });
+      }
+      AppState.katalog.localRows.unshift(newRow);
+      localStorage.setItem(STORAGE_KEYS.KATALOG_LOCAL, JSON.stringify(AppState.katalog.localRows));
+      mergeCatalogRows();
+      e.target.reset();
+      toggleKatalogForm(false);
+      filterAndRenderCatalog();
+      renderAdminKatalogPanel();
+      updateGlobalStats();
+      showToast(`Koleksi "${judul}" berhasil ditambahkan.`, 'success');
+    }
+
+    function navigateTo(pageKey) {
+      const valid = ['beranda','katalog','profil','video','ebook','pathfinder','resensi','tatatertib','admin'];
+      if (!valid.includes(pageKey)) pageKey = 'beranda';
+      AppState.currentPage = pageKey;
+      window.location.hash = `#/${pageKey}`;
+      document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`page-${pageKey}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.getAttribute('data-nav') === pageKey;
+        b.className = active ? 'nav-btn px-3 py-2 rounded-xl text-[13px] font-bold bg-heritage-cream text-heritage-green border border-heritage-gold/50 transition' : 'nav-btn px-3 py-2 rounded-xl text-[13px] font-semibold text-heritage-brown hover:bg-heritage-cream/80 transition';
+      });
+      document.getElementById('mobile-menu')?.classList.add('hidden');
+      if (pageKey === 'admin') renderAdminView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      AppState.katalog.searchJudul = document.getElementById('hero-search-input').value.trim();
+      document.getElementById('search-katalog-judul').value = AppState.katalog.searchJudul;
+      AppState.katalog.page = 1;
+      navigateTo('katalog');
+      filterAndRenderCatalog();
+    }
+
+    function detectCatalogColumns(headers) {
+      const find = ps => headers.find(h => ps.some(p => h.toLowerCase() === p)) || headers.find(h => ps.some(p => h.toLowerCase().includes(p))) || null;
+      return {
+        number: find(['no','no.','nomor','urut']),
+        title: find(['judul','title','nama koleksi']),
+        author: find(['pengarang','penulis','author']),
+        year: find(['tahun','year']),
+        publisher: find(['penerbit','publisher']),
+        callNumber: find(['nomor panggil','no panggil','call number','klasifikasi'])
+      };
+    }
+    function mergeCatalogRows() {
+      const seen = new Set();
+      const combined = [];
+      for (const r of [...AppState.katalog.localRows, ...AppState.katalog.sheetRows]) {
+        if (!seen.has(r._rowId)) { seen.add(r._rowId); combined.push(r); }
+      }
+      AppState.katalog.rows = combined;
+    }
+
+    async function fetchGoogleSheetData(spreadsheetId) {
+      const res = await fetch(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json`, { cache: 'no-store' });
+      const raw = await res.text();
+      const match = raw.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+      if (!match) throw new Error('Respons Google Sheets tidak valid');
+      const table = JSON.parse(match[1]).table;
+      const headers = table.cols.map((c, i) => (c.label || '').trim() || `Kolom_${i + 1}`);
+      const records = (table.rows || []).map((r, idx) => {
+        const obj = { _rowId: `sheet_${spreadsheetId}_${idx + 1}` };
+        let has = false;
+        headers.forEach((h, ci) => {
+          const cell = (r.c || [])[ci];
+          const v = cell ? String((cell.f ?? cell.v ?? '')).trim() : '';
+          if (v) has = true;
+          obj[h] = v;
+        });
+        return has ? obj : null;
+      }).filter(Boolean);
+      return { headers, records };
+    }
+
+    async function syncModuleData(moduleName, notify = false) {
+      const cfg = SPREADSHEET_CONFIG[moduleName];
+      if (!cfg) return;
+      if (notify) showToast(`Menyinkronkan ${cfg.name}...`, 'info');
+      try {
+        const { headers, records } = await fetchGoogleSheetData(cfg.id);
+        if (moduleName === 'katalog') {
+          AppState.katalog.headers = headers;
+          AppState.katalog.sheetRows = records;
+          AppState.katalog.columnMap = detectCatalogColumns(headers);
+          mergeCatalogRows();
+          localStorage.setItem(STORAGE_KEYS.KATALOG_CACHE, JSON.stringify({ headers, records }));
+          filterAndRenderCatalog();
+        } else if (moduleName === 'pathfinder') {
+          AppState.pathfinder.sheetItems = records;
+        } else if (moduleName === 'resensi') {
+          AppState.resensi.sheetItems = records;
+        }
+        updateGlobalStats();
+        if (AppState.currentPage === 'admin') renderAdminView();
+        if (notify) showToast(`Sinkronisasi ${cfg.name} berhasil.`, 'success');
+      } catch (err) {
+        if (notify) showToast(`Gagal sinkronisasi ${cfg.name}: ${err.message}`, 'error');
+      }
+    }
+
+    function executeCatalogSearch(e) { e.preventDefault(); AppState.katalog.searchJudul = document.getElementById('search-katalog-judul').value.trim(); AppState.katalog.searchCall = document.getElementById('search-katalog-call').value.trim(); AppState.katalog.page = 1; filterAndRenderCatalog(); }
+    function resetCatalogSearch() { document.getElementById('search-katalog-judul').value = ''; document.getElementById('search-katalog-call').value = ''; AppState.katalog.searchJudul = ''; AppState.katalog.searchCall = ''; AppState.katalog.page = 1; filterAndRenderCatalog(); }
+    function changeCatalogPerPage() { AppState.katalog.perPage = parseInt(document.getElementById('perpage-katalog').value, 10) || 15; AppState.katalog.page = 1; renderCatalogTable(); }
+    function filterAndRenderCatalog() {
+      const { rows, headers, columnMap, searchJudul, searchCall } = AppState.katalog;
+      const qJ = searchJudul.toLowerCase(), qC = searchCall.toLowerCase();
+      AppState.katalog.filteredRows = rows.filter(r => {
+        const mJ = !qJ || (columnMap.title ? String(r[columnMap.title] || '').toLowerCase().includes(qJ) : headers.some(h => String(r[h] || '').toLowerCase().includes(qJ)));
+        const mC = !qC || (columnMap.callNumber ? String(r[columnMap.callNumber] || '').toLowerCase().includes(qC) : headers.some(h => String(r[h] || '').toLowerCase().includes(qC)));
+        return mJ && mC;
+      });
+      renderCatalogTable();
+    }
+    function renderCatalogTable() {
+      const { headers, filteredRows, page, perPage, columnMap } = AppState.katalog;
+      const sort = document.getElementById('sort-katalog').value;
+      const sorted = [...filteredRows];
+      if (sort !== 'default') {
+        const col = sort.startsWith('title') ? (columnMap.title || headers[0]) : (columnMap.callNumber || headers[0]);
+        sorted.sort((a,b) => sort.endsWith('asc') ? String(a[col]||'').localeCompare(String(b[col]||'')) : String(b[col]||'').localeCompare(String(a[col]||'')));
+      }
+      const total = sorted.length, totalPages = Math.max(1, Math.ceil(total / perPage));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      document.getElementById('katalog-result-count').textContent = `Menampilkan ${total.toLocaleString('id-ID')} koleksi`;
+      const dispCols = headers.filter(h => h !== columnMap.number).slice(0, 6);
+      document.getElementById('katalog-thead-row').innerHTML = `<th class="px-4 py-3.5">No.</th>${dispCols.map(h => `<th class="px-4 py-3.5">${escapeHTML(h)}</th>`).join('')}`;
+      const start = (safePage - 1) * perPage;
+      document.getElementById('katalog-tbody').innerHTML = sorted.slice(start, start + perPage).map((r, i) => `
+        <tr class="hover:bg-heritage-cream/60"><td class="px-4 py-3.5 text-xs">${start + i + 1}</td>${dispCols.map(h => `<td class="px-4 py-3.5">${escapeHTML(r[h] || '')}</td>`).join('')}</tr>
+      `).join('');
+      document.getElementById('katalog-page-info').textContent = `Halaman ${safePage} dari ${totalPages}`;
+      document.getElementById('katalog-page-buttons').innerHTML = totalPages <= 1 ? '' : Array.from({length: totalPages}, (_,i) => `<button onclick="AppState.katalog.page=${i+1};renderCatalogTable()" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${i+1===safePage?'bg-heritage-brown text-white':'bg-white'}">${i+1}</button>`).join('');
+    }
+
+    async function ensureInitialAdminAccount() {
+      if (!localStorage.getItem(STORAGE_KEYS.ADMIN_CRED)) {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_CRED, JSON.stringify({ username: 'admin', passwordHash: await sha256Hex('admin') }));
+      }
+    }
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('admin-username').value.trim();
+      const p = await sha256Hex(document.getElementById('admin-password').value);
+      const cred = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CRED) || '{}');
+      if (u === cred.username && p === cred.passwordHash) {
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'rkbns_auth_' + Date.now());
+        updateAdminNavIndicator(); renderAdminView(); showToast('Login berhasil.', 'success');
+      } else showToast('Username atau password salah.', 'error');
+    }
+    function handleAdminLogout() { sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION); updateAdminNavIndicator(); renderAdminView(); }
+    function renderAdminView() {
+      const ok = isAdminAuthenticated();
+      document.getElementById('admin-login-view').classList.toggle('hidden', ok);
+      document.getElementById('admin-dashboard-view').classList.toggle('hidden', !ok);
+      if (!ok) return;
+      document.getElementById('dash-count-katalog').textContent = AppState.katalog.rows.length;
+      document.getElementById('dash-count-ebook').textContent = AppState.ebooks.length;
+      document.getElementById('dash-count-pathfinder').textContent = AppState.pathfinder.sheetItems.length;
+      document.getElementById('dash-count-resensi').textContent = AppState.resensi.sheetItems.length;
+      switchAdminTab(AppState.adminTab);
+    }
+    function switchAdminTab(tab) {
+      AppState.adminTab = tab;
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${tab}`)?.classList.remove('hidden');
+      if (tab === 'katalog') renderAdminKatalogPanel();
+    }
+    function renderAdminKatalogPanel() {
+      const { headers, rows, localRows } = AppState.katalog;
+      document.getElementById('admin-katalog-summary').textContent = `${rows.length} baris (${localRows.length} lokal).`;
+      const cols = headers.slice(0, 5);
+      document.getElementById('admin-katalog-thead').innerHTML = `<tr>${cols.map(h => `<th class="px-3 py-2">${escapeHTML(h)}</th>`).join('')}</tr>`;
+      document.getElementById('admin-katalog-tbody').innerHTML = rows.slice(0, 20).map(r => `<tr>${cols.map(h => `<td class="px-3 py-2">${escapeHTML(r[h] || '')}</td>`).join('')}</tr>`).join('');
+    }
+    function updateGlobalStats() {
+      document.getElementById('stat-home-katalog').textContent = AppState.katalog.rows.length;
+      document.getElementById('stat-home-ebook').textContent = AppState.ebooks.filter(e => e.status === 'Terbit').length;
+      document.getElementById('stat-home-pathfinder').textContent = AppState.pathfinder.sheetItems.length;
+      document.getElementById('stat-home-resensi').textContent = AppState.resensi.sheetItems.length;
+    }
+
+    window.onload = async function () {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      await ensureInitialAdminAccount();
+      try { AppState.ebooks = JSON.parse(localStorage.getItem(STORAGE_KEYS.EBOOKS) || '[]'); } catch {}
+      try { AppState.katalog.localRows = JSON.parse(localStorage.getItem(STORAGE_KEYS.KATALOG_LOCAL) || '[]'); } catch {}
+      try { const c = JSON.parse(localStorage.getItem(STORAGE_KEYS.KATALOG_CACHE) || '{}'); AppState.katalog.headers = c.headers || []; AppState.katalog.sheetRows = c.records || []; AppState.katalog.columnMap = detectCatalogColumns(AppState.katalog.headers); } catch {}
+      mergeCatalogRows();
+      updateAdminNavIndicator();
+      filterAndRenderCatalog();
+      updateGlobalStats();
+      navigateTo(window.location.hash.replace('#/', '').trim() || 'beranda');
+      await Promise.all(['katalog','pathfinder','resensi'].map(m => syncModuleData(m, false)));
+    };
+  </script>
+</body>
+</html>
