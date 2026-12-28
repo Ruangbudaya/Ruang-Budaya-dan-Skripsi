@@ -1226,6 +1226,20 @@
                 </div>
 
                 <!-- Form Tambah/Edit E-book -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+  <div>
+    <span class="text-xs font-bold uppercase tracking-widest text-heritage-goldLight">Rak Buku Digital Interaktif</span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">KOLEKSI E-BOOK DIGITAL</h2>
+    <p class="mt-2 text-sm sm:text-base text-heritage-cream/85 max-w-2xl">
+      Akses buku digital, katalog terbitan, dan flipbook interaktif Ruang Koleksi Budaya, Nusantara, dan Skripsi dari mana saja.
+    </p>
+  </div>
+  <button id="ebook-quick-add-btn" type="button" onclick="openEbookFromPage()" class="hidden self-start md:self-auto px-4 py-2.5 rounded-xl bg-heritage-gold hover:bg-heritage-goldLight text-heritage-brownDark text-xs font-bold flex items-center gap-2 shadow-md transition">
+    <i class="ph-bold ph-plus"></i>
+    <span>Input E-book</span>
+  </button>
+</div>
+
                 <div id="ebook-form-container" class="hidden mb-8 p-6 rounded-2xl bg-heritage-cream border border-heritage-gold/50 space-y-4">
                   <div class="flex items-center justify-between border-b border-heritage-sand pb-3">
                     <h3 id="ebook-form-title" class="font-serif text-lg font-bold text-heritage-brownDark">Tambah E-book</h3>
