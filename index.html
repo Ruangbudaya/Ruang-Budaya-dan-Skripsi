@@ -1599,6 +1599,62 @@
                     <button onclick="openResensiForm()" class="px-4 py-2.5 rounded-xl bg-heritage-green text-white text-xs font-bold flex items-center gap-1.5">
                       <i class="ph-bold ph-plus"></i> Tambah Resensi
                     </button>
+                                    <!-- Pintasan Input Koleksi (Khusus Admin) -->
+                <div class="mt-6 pt-6 border-t border-heritage-sand">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 class="font-serif text-lg font-bold text-heritage-brownDark">Pintasan Input Koleksi</h3>
+                      <p class="text-xs text-heritage-brownLight">Langsung buka formulir tambah data atau akses spreadsheet sumber tanpa pindah-pindah tab manual.</p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                    <button type="button" onclick="quickOpenAdminInput('ebook')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-heritage-green/10 text-heritage-green flex items-center justify-center group-hover:bg-heritage-green group-hover:text-white transition">
+                          <i class="ph-bold ph-plus text-lg"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-heritage-green">E-book</span>
+                      </div>
+                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input E-book Baru</div>
+                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Simpan ke rak digital website.</p>
+                    </button>
+
+                    <button type="button" onclick="quickOpenAdminInput('pathfinder')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-heritage-brown/10 text-heritage-brown flex items-center justify-center group-hover:bg-heritage-brown group-hover:text-white transition">
+                          <i class="ph-bold ph-compass text-lg"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-heritage-brown">Sheets</span>
+                      </div>
+                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input Pathfinder</div>
+                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Kirim ke Google Spreadsheet.</p>
+                    </button>
+
+                    <button type="button" onclick="quickOpenAdminInput('resensi')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center group-hover:bg-heritage-gold group-hover:text-heritage-brownDark transition">
+                          <i class="ph-bold ph-article text-lg"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-amber-900">Editor</span>
+                      </div>
+                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input Resensi Buku</div>
+                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Tulis ulasan + sinkron Sheets.</p>
+                    </button>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1IXgWQpWWhLyOWTTeEdf55hEzR1UM0oNZChhFRH4QsoI/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-left p-4 rounded-2xl bg-heritage-brownDark text-heritage-ivory hover:bg-heritage-brown transition flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-white/10 text-heritage-goldLight flex items-center justify-center">
+                          <i class="ph-bold ph-arrow-square-out text-lg"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-heritage-goldLight">Katalog</span>
+                      </div>
+                      <div class="font-serif font-bold text-sm text-white mt-3">Buka Sheet Katalog</div>
+                      <p class="text-[11px] text-heritage-cream/75 mt-0.5">Input koleksi utama di Sheets.</p>
+                    </a>
+                  </div>
+                </div>
+
                   </div>
                 </div>
 
