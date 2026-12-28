@@ -89,19 +89,20 @@
     .editor-content a { color: #1B4332; text-decoration: underline; }
     .editor-content img { max-width: 100%; border-radius: 0.75rem; margin: 0.75rem 0; }
 
-        /* Ornamen gunungan emas halus di latar Hero Banner */
+     /* Ornamen gunungan emas di tengah + aksen garis batik halus */
     .hero-gunungan-bg {
       position: absolute;
-      right: -60px;
+      left: 50%;
       top: 50%;
-      transform: translateY(-50%);
-      width: min(520px, 65vw);
+      transform: translate(-50%, -50%);
+      width: min(860px, 100%);
       height: auto;
-      opacity: 0.14;
+      opacity: 0.16;
       pointer-events: none;
       z-index: 0;
-      filter: drop-shadow(0 0 24px rgba(230, 194, 96, 0.25));
+      filter: drop-shadow(0 0 22px rgba(230, 194, 96, 0.22));
     }
+
   </style>
 </head>
 
@@ -255,29 +256,49 @@
     <!-- ===================================================================== -->
     <section id="page-beranda" class="page-section hidden fade-in">
       <!-- Hero Banner -->
-      <!-- Hero Banner -->
       <div class="bg-hero-batik text-heritage-ivory overflow-hidden border-b-4 border-heritage-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
 
-          <!-- Background Ornamen Gunungan Gold (Simple & Tanpa Watermark) -->
-          <svg class="hero-gunungan-bg text-heritage-goldLight" viewBox="0 0 320 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Garis luar gunungan -->
-            <path d="M160 14C202 88 265 162 282 248C290 288 274 328 242 346C216 361 190 364 168 364H152C130 364 104 361 78 346C46 328 30 288 38 248C55 162 118 88 160 14Z"
-                  stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-            <!-- Garis dalam & sulur sederhana -->
-            <path d="M160 44V364" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M160 95C130 120 112 156 116 196C120 226 138 244 160 252C182 244 200 226 204 196C208 156 190 120 160 95Z"
-                  stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
-            <path d="M92 220C115 202 138 206 160 226C182 206 205 202 228 220" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <path d="M74 275C105 256 134 260 160 282C186 260 215 256 246 275" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <!-- Siluet pendopo/joglo sederhana di bagian bawah -->
-            <path d="M108 318L160 282L212 318" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M124 318V354H196V318" stroke="currentColor" stroke-width="3.5"/>
-            <path d="M148 354V330H172V354" stroke="currentColor" stroke-width="3.5"/>
-            <!-- Tangkai bawah -->
-            <path d="M160 364V426" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="160" cy="382" r="7" fill="currentColor"/>
+                  <!-- Background Tengah: Gunungan Gold + Garis-Garis Aksen Batik -->
+          <svg class="hero-gunungan-bg text-heritage-goldLight" viewBox="0 0 900 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <!-- Pola garis diagonal & titik ala parang/cecek -->
+              <pattern id="batik-garis" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                <line x1="0" y1="0" x2="0" y2="28" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+                <circle cx="14" cy="14" r="1.2" fill="currentColor" fill-opacity="0.55" />
+              </pattern>
+            </defs>
+
+            <!-- Lapisan garis-garis batik di sisi kiri & kanan tengah -->
+            <rect x="60" y="36" width="780" height="408" rx="36" fill="url(#batik-garis)" opacity="0.55" />
+
+            <!-- Bingkai garis ganda tipis di tengah -->
+            <line x1="40" y1="54" x2="860" y2="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.65" />
+            <line x1="40" y1="426" x2="860" y2="426" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.65" />
+
+            <!-- Aksen kawung/lingkaran tipis di kiri & kanan gunungan -->
+            <circle cx="210" cy="240" r="88" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" opacity="0.5" />
+            <circle cx="210" cy="240" r="56" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <circle cx="690" cy="240" r="88" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" opacity="0.5" />
+            <circle cx="690" cy="240" r="56" stroke="currentColor" stroke-width="1" opacity="0.4" />
+
+            <!-- Gunungan / Kayon di tengah -->
+            <g transform="translate(290, 14)">
+              <path d="M160 14C202 88 265 162 282 248C290 288 274 328 242 346C216 361 190 364 168 364H152C130 364 104 361 78 346C46 328 30 288 38 248C55 162 118 88 160 14Z"
+                    stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M160 44V364" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M160 95C130 120 112 156 116 196C120 226 138 244 160 252C182 244 200 226 204 196C208 156 190 120 160 95Z"
+                    stroke="currentColor" stroke-width="2.6" stroke-dasharray="6 6" />
+              <path d="M92 220C115 202 138 206 160 226C182 206 205 202 228 220" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M74 275C105 256 134 260 160 282C186 260 215 256 246 275" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M108 318L160 282L212 318" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" />
+              <path d="M124 318V354H196V318" stroke="currentColor" stroke-width="3" />
+              <path d="M148 354V330H172V354" stroke="currentColor" stroke-width="3" />
+              <path d="M160 364V426" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <circle cx="160" cy="382" r="6.5" fill="currentColor" />
+            </g>
           </svg>
+
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
             <!-- KOLOM KIRI -->
