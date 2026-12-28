@@ -1321,6 +1321,8 @@
                   </div>
                 </div>
 
+                
+
                 <!-- Banner Status Izin Tulis & Konflik Pathfinder -->
                 <div id="pf-write-status-banner" class="mb-5"></div>
                 <div id="pf-op-status-indicator" class="hidden mb-5"></div>
@@ -2929,6 +2931,25 @@
       // Single Source of Truth: Seluruh data Pathfinder hanya bersumber dari Google Spreadsheet
       return AppState.pathfinder.sheetItems.filter(item => item.status === 'Terbit');
     }
+function syncPageAdminControls() {
+  const loggedIn = isAdminAuthenticated();
+  const ebookBtn = document.getElementById('ebook-quick-add-btn');
+  if (ebookBtn) {
+    ebookBtn.classList.toggle('hidden', !loggedIn);
+  }
+}
+
+function openEbookFromPage() {
+  if (!isAdminAuthenticated()) {
+    showToast('Akses ditolak: silakan login sebagai admin terlebih dahulu.', 'error');
+    navigateTo('admin');
+    return;
+  }
+  navigateTo('admin');
+  switchAdminTab('ebook');
+  openEbookForm();
+  document.getElementById('ebook-form-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
     function populatePathfinderFilters() {
       const items = getCombinedPathfinder();
@@ -4541,5 +4562,6 @@ function doPost(e) {
       syncAllModules(false);
     };
   </script>
+  
 </body>
 </html>
