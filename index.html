@@ -257,55 +257,7 @@
           "Ruang Koleksi Budaya, Nusantara, dan Skripsi di Grahatama Pustaka Balai Layanan Perpustakaan DPAD DIY adalah layanan ruang baca khusus yang menghimpun dan melestarikan bahan pustaka tentang kebudayaan (khususnya Jawa dan Yogyakarta), kekayaan wawasan kebangsaan Nusantara, serta karya tulis ilmiah akhir perguruan tinggi (skripsi, tesis, dan disertasi) sebagai rujukan riset serta pengembangan ilmu pengetahuan bagi pemustaka."
         </p>
 
-        <!-- Quick Search Bar menuju Katalog -->
-        <form onsubmit="handleHeroSearch(event)" class="mt-8 bg-heritage-ivory p-2 rounded-2xl shadow-2xl border border-heritage-gold/50 flex flex-col sm:flex-row gap-2">
-          <div class="flex-1 flex items-center px-3.5 gap-2.5">
-            <i class="ph ph-magnifying-glass text-heritage-brownLight text-xl"></i>
-            <input id="hero-search-input" type="text" placeholder="Cari judul buku budaya, wawasan Nusantara, atau skripsi..." class="w-full py-2.5 bg-transparent text-heritage-brownDark placeholder-heritage-brownLight/60 focus:outline-none text-sm sm:text-base" />
-          </div>
-          <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-green hover:bg-heritage-greenLight text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-md">
-            <span>Telusuri Katalog</span>
-            <i class="ph-bold ph-arrow-right"></i>
-          </button>
-        </form>
-
-        <!-- Quick Stats Live dari Database -->
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-            <div class="text-xs text-heritage-goldLight font-medium">Koleksi Katalog</div>
-            <div id="stat-home-katalog" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-            <div class="text-xs text-heritage-goldLight font-medium">E-book Digital</div>
-            <div id="stat-home-ebook" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-            <div class="text-xs text-heritage-goldLight font-medium">Panduan Pathfinder</div>
-            <div id="stat-home-pathfinder" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-            <div class="text-xs text-heritage-goldLight font-medium">Ulasan Resensi</div>
-            <div id="stat-home-resensi" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- KOLOM KANAN -->
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-heritage-gold/60 shadow-2xl bg-heritage-brownDark group">
-          <img
-            src="gamabar/gambar_beranda.png"
-            alt="Ilustrasi Ruang Koleksi Budaya, Nusantara, dan Skripsi"
-            class="w-full h-[320px] sm:h-[400px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-heritage-brownDark/50 via-transparent to-transparent pointer-events-none"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-           <!-- Quick Search Bar menuju Katalog -->
+                 <!-- Quick Search Bar menuju Katalog -->
             <form onsubmit="handleHeroSearch(event)" class="mt-8 bg-heritage-ivory p-2 rounded-2xl shadow-2xl border border-heritage-gold/50 flex flex-col sm:flex-row gap-2">
               <div class="flex-1 flex items-center px-3.5 gap-2.5">
                 <i class="ph ph-magnifying-glass text-heritage-brownLight text-xl"></i>
@@ -336,10 +288,24 @@
                 <div id="stat-home-resensi" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
               </div>
             </div>
-          </div>
+
+
+      <!-- KOLOM KANAN -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden border-2 border-heritage-gold/60 shadow-2xl bg-heritage-brownDark group">
+          <img
+            src="gamabar/gambar_beranda.png"
+            alt="Ilustrasi Ruang Koleksi Budaya, Nusantara, dan Skripsi"
+            class="w-full h-[320px] sm:h-[400px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-heritage-brownDark/50 via-transparent to-transparent pointer-events-none"></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
+  
       <!-- Pilar Koleksi & Akses Cepat Layanan -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center max-w-2xl mx-auto mb-10">
