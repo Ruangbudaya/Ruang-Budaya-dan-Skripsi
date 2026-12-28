@@ -89,19 +89,17 @@
     .editor-content a { color: #1B4332; text-decoration: underline; }
     .editor-content img { max-width: 100%; border-radius: 0.75rem; margin: 0.75rem 0; }
 
-     /* Ornamen gunungan emas di tengah + aksen garis batik halus */
+    /* Background batik & gunungan emas full memenuhi Hero Banner */
     .hero-gunungan-bg {
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(860px, 100%);
-      height: auto;
-      opacity: 0.16;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.20;
       pointer-events: none;
       z-index: 0;
-      filter: drop-shadow(0 0 22px rgba(230, 194, 96, 0.22));
     }
+
 
   </style>
 </head>
@@ -259,43 +257,44 @@
       <div class="bg-hero-batik text-heritage-ivory overflow-hidden border-b-4 border-heritage-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
 
-                  <!-- Background Tengah: Gunungan Gold + Garis-Garis Aksen Batik -->
-          <svg class="hero-gunungan-bg text-heritage-goldLight" viewBox="0 0 900 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                           <!-- Background Full: Garis-Garis Batik + Gunungan Emas Besar di Tengah -->
+          <svg class="hero-gunungan-bg text-heritage-goldLight" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <!-- Pola garis diagonal & titik ala parang/cecek -->
-              <pattern id="batik-garis" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                <line x1="0" y1="0" x2="0" y2="28" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
-                <circle cx="14" cy="14" r="1.2" fill="currentColor" fill-opacity="0.55" />
+              <!-- Pola garis diagonal batik parang & titik cecek -->
+              <pattern id="batik-parang-garis" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+                <line x1="0" y1="0" x2="0" y2="44" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" />
+                <line x1="14" y1="0" x2="14" y2="44" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6" stroke-opacity="0.35" />
+                <path d="M22 0 Q30 11 22 22 T22 44" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.4" />
+                <circle cx="34" cy="11" r="1.4" fill="currentColor" fill-opacity="0.5" />
+                <circle cx="34" cy="33" r="1.4" fill="currentColor" fill-opacity="0.5" />
               </pattern>
             </defs>
 
-            <!-- Lapisan garis-garis batik di sisi kiri & kanan tengah -->
-            <rect x="60" y="36" width="780" height="408" rx="36" fill="url(#batik-garis)" opacity="0.55" />
+            <!-- Lapisan motif garis batik memenuhi seluruh banner -->
+            <rect width="1200" height="600" fill="url(#batik-parang-garis)" />
 
-            <!-- Bingkai garis ganda tipis di tengah -->
-            <line x1="40" y1="54" x2="860" y2="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.65" />
-            <line x1="40" y1="426" x2="860" y2="426" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.65" />
+            <!-- Garis lengkung bingkai atas & bawah -->
+            <line x1="0" y1="28" x2="1200" y2="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
+            <line x1="0" y1="572" x2="1200" y2="572" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
 
-            <!-- Aksen kawung/lingkaran tipis di kiri & kanan gunungan -->
-            <circle cx="210" cy="240" r="88" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" opacity="0.5" />
-            <circle cx="210" cy="240" r="56" stroke="currentColor" stroke-width="1" opacity="0.4" />
-            <circle cx="690" cy="240" r="88" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 7" opacity="0.5" />
-            <circle cx="690" cy="240" r="56" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <!-- Lingkaran konsentris besar di tengah belakang gunungan -->
+            <circle cx="600" cy="300" r="245" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8" stroke-opacity="0.55" />
+            <circle cx="600" cy="300" r="195" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.4" />
 
-            <!-- Gunungan / Kayon di tengah -->
-            <g transform="translate(290, 14)">
+            <!-- Gunungan Emas Besar di Tengah (tinggi hampir penuh banner) -->
+            <g transform="translate(380, 18) scale(1.38)">
               <path d="M160 14C202 88 265 162 282 248C290 288 274 328 242 346C216 361 190 364 168 364H152C130 364 104 361 78 346C46 328 30 288 38 248C55 162 118 88 160 14Z"
-                    stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" />
-              <path d="M160 44V364" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+              <path d="M160 44V364" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
               <path d="M160 95C130 120 112 156 116 196C120 226 138 244 160 252C182 244 200 226 204 196C208 156 190 120 160 95Z"
-                    stroke="currentColor" stroke-width="2.6" stroke-dasharray="6 6" />
-              <path d="M92 220C115 202 138 206 160 226C182 206 205 202 228 220" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M74 275C105 256 134 260 160 282C186 260 215 256 246 275" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M108 318L160 282L212 318" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" />
-              <path d="M124 318V354H196V318" stroke="currentColor" stroke-width="3" />
-              <path d="M148 354V330H172V354" stroke="currentColor" stroke-width="3" />
-              <path d="M160 364V426" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
-              <circle cx="160" cy="382" r="6.5" fill="currentColor" />
+                    stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 6" />
+              <path d="M92 220C115 202 138 206 160 226C182 206 205 202 228 220" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M74 275C105 256 134 260 160 282C186 260 215 256 246 275" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M108 318L160 282L212 318" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M124 318V354H196V318" stroke="currentColor" stroke-width="2.6" />
+              <path d="M148 354V330H172V354" stroke="currentColor" stroke-width="2.6" />
+              <path d="M160 364V410" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <circle cx="160" cy="382" r="6" fill="currentColor" />
             </g>
           </svg>
 
