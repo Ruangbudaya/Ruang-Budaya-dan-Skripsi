@@ -241,169 +241,168 @@
     <!-- ===================================================================== -->
     <section id="page-beranda" class="page-section hidden fade-in">
       <!-- Hero Banner -->
-      <div class="bg-hero-batik text-heritage-ivory overflow-hidden border-b-4 border-heritage-gold">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+     <div class="bg-hero-batik text-heritage-ivory overflow-hidden border-b-4 border-heritage-gold relative">
+  <!-- Background Full: Garis Batik + Gunungan Wayang (Kayon) Asli Emas -->
+  <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none z-0 text-heritage-goldLight" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- Pola garis diagonal batik parang & titik cecek -->
+      <pattern id="batik-parang-garis" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+        <line x1="0" y1="0" x2="0" y2="44" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" />
+        <line x1="14" y1="0" x2="14" y2="44" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6" stroke-opacity="0.35" />
+        <path d="M22 0 Q30 11 22 22 T22 44" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.4" />
+        <circle cx="34" cy="11" r="1.4" fill="currentColor" fill-opacity="0.5" />
+        <circle cx="34" cy="33" r="1.4" fill="currentColor" fill-opacity="0.5" />
+      </pattern>
+    </defs>
 
-                  <!-- Background Full: Garis Batik + Gunungan Wayang (Kayon) Asli Emas -->
-          <svg class="hero-gunungan-bg text-heritage-goldLight" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <!-- Pola garis diagonal batik parang & titik cecek -->
-              <pattern id="batik-parang-garis" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-                <line x1="0" y1="0" x2="0" y2="44" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" />
-                <line x1="14" y1="0" x2="14" y2="44" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6" stroke-opacity="0.35" />
-                <path d="M22 0 Q30 11 22 22 T22 44" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.4" />
-                <circle cx="34" cy="11" r="1.4" fill="currentColor" fill-opacity="0.5" />
-                <circle cx="34" cy="33" r="1.4" fill="currentColor" fill-opacity="0.5" />
-              </pattern>
-            </defs>
+    <!-- Lapisan motif garis batik memenuhi seluruh banner -->
+    <rect width="1200" height="600" fill="url(#batik-parang-garis)" />
 
-            <!-- Lapisan motif garis batik memenuhi seluruh banner -->
-            <rect width="1200" height="600" fill="url(#batik-parang-garis)" />
+    <!-- Garis bingkai tipis atas & bawah -->
+    <line x1="0" y1="28" x2="1200" y2="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
+    <line x1="0" y1="572" x2="1200" y2="572" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
 
-            <!-- Garis bingkai tipis atas & bawah -->
-            <line x1="0" y1="28" x2="1200" y2="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
-            <line x1="0" y1="572" x2="1200" y2="572" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 10" stroke-opacity="0.65" />
+    <!-- Lingkaran konsentris halus di belakang gunungan -->
+    <circle cx="600" cy="300" r="248" stroke="currentColor" stroke-width="1.4" stroke-dasharray="8 8" stroke-opacity="0.5" />
+    <circle cx="600" cy="300" r="200" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35" />
 
-            <!-- Lingkaran konsentris halus di belakang gunungan -->
-            <circle cx="600" cy="300" r="248" stroke="currentColor" stroke-width="1.4" stroke-dasharray="8 8" stroke-opacity="0.5" />
-            <circle cx="600" cy="300" r="200" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.35" />
+    <!-- GUNUNGAN WAYANG (KAYON) ASLI - Simetris di Tengah -->
+    <g transform="translate(600, 32) scale(1.06)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Siluet Luar Kayon (meruncing di puncak, mekar bergelombang di pinggang, alas melengkung) -->
+      <path d="M0 0
+               C14 48, 36 92, 64 138
+               C96 190, 128 242, 138 296
+               C146 336, 132 374, 108 394
+               C92 407, 74 410, 56 418
+               C38 426, 22 440, 0 442
+               C-22 440, -38 426, -56 418
+               C-74 410, -92 407, -108 394
+               C-132 374, -146 336, -138 296
+               C-128 242, -96 190, -64 138
+               C-36 92, -14 48, 0 0 Z"
+            stroke-width="3.6" />
 
-            <!-- GUNUNGAN WAYANG (KAYON) ASLI - Simetris di Tengah -->
-            <g transform="translate(600, 32) scale(1.06)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Siluet Luar Kayon (meruncing di puncak, mekar bergelombang di pinggang, alas melengkung) -->
-              <path d="M0 0
-                       C14 48, 36 92, 64 138
-                       C96 190, 128 242, 138 296
-                       C146 336, 132 374, 108 394
-                       C92 407, 74 410, 56 418
-                       C38 426, 22 440, 0 442
-                       C-22 440, -38 426, -56 418
-                       C-74 410, -92 407, -108 394
-                       C-132 374, -146 336, -138 296
-                       C-128 242, -96 190, -64 138
-                       C-36 92, -14 48, 0 0 Z"
-                    stroke-width="3.6" />
+      <!-- Garis Bingkai Dalam Tipis -->
+      <path d="M0 24
+               C12 66, 32 106, 56 146
+               C84 194, 114 242, 122 292
+               C129 328, 117 360, 96 378
+               C80 390, 62 394, 44 402
+               C28 409, 14 418, 0 420
+               C-14 418, -28 409, -44 402
+               C-62 394, -80 390, -96 378
+               C-117 360, -129 328, -122 292
+               C-114 242, -84 194, -56 146
+               C-32 106, -12 66, 0 24 Z"
+            stroke-width="1.6" stroke-dasharray="4 4" />
 
-              <!-- Garis Bingkai Dalam Tipis -->
-              <path d="M0 24
-                       C12 66, 32 106, 56 146
-                       C84 194, 114 242, 122 292
-                       C129 328, 117 360, 96 378
-                       C80 390, 62 394, 44 402
-                       C28 409, 14 418, 0 420
-                       C-14 418, -28 409, -44 402
-                       C-62 394, -80 390, -96 378
-                       C-117 360, -129 328, -122 292
-                       C-114 242, -84 194, -56 146
-                       C-32 106, -12 66, 0 24 Z"
-                    stroke-width="1.6" stroke-dasharray="4 4" />
+      <!-- Batang Utama Pohon Hayat -->
+      <path d="M0 44 L0 308" stroke-width="2.8" />
 
-              <!-- Batang Utama Pohon Hayat -->
-              <path d="M0 44 L0 308" stroke-width="2.8" />
+      <!-- Cabang & Sulur Kanan -->
+      <path d="M0 112 C18 104, 28 118, 22 130 C16 140, 6 134, 8 124" stroke-width="2" />
+      <path d="M0 162 C26 146, 50 154, 48 176 C46 194, 24 194, 26 178" stroke-width="2.2" />
+      <path d="M0 218 C36 196, 76 202, 78 232 C80 256, 52 262, 48 242" stroke-width="2.4" />
+      <path d="M0 272 C42 250, 88 258, 98 292 C104 316, 78 332, 62 316" stroke-width="2.4" />
 
-              <!-- Cabang & Sulur Kanan -->
-              <path d="M0 112 C18 104, 28 118, 22 130 C16 140, 6 134, 8 124" stroke-width="2" />
-              <path d="M0 162 C26 146, 50 154, 48 176 C46 194, 24 194, 26 178" stroke-width="2.2" />
-              <path d="M0 218 C36 196, 76 202, 78 232 C80 256, 52 262, 48 242" stroke-width="2.4" />
-              <path d="M0 272 C42 250, 88 258, 98 292 C104 316, 78 332, 62 316" stroke-width="2.4" />
+      <!-- Cabang & Sulur Kiri (Cermin Simetris) -->
+      <path d="M0 112 C-18 104, -28 118, -22 130 C-16 140, -6 134, -8 124" stroke-width="2" />
+      <path d="M0 162 C-26 146, -50 154, -48 176 C-46 194, -24 194, -26 178" stroke-width="2.2" />
+      <path d="M0 218 C-36 196, -76 202, -78 232 C-80 256, -52 262, -48 242" stroke-width="2.4" />
+      <path d="M0 272 C-42 250, -88 258, -98 292 C-104 316, -78 332, -62 316" stroke-width="2.4" />
 
-              <!-- Cabang & Sulur Kiri (Cermin Simetris) -->
-              <path d="M0 112 C-18 104, -28 118, -22 130 C-16 140, -6 134, -8 124" stroke-width="2" />
-              <path d="M0 162 C-26 146, -50 154, -48 176 C-46 194, -24 194, -26 178" stroke-width="2.2" />
-              <path d="M0 218 C-36 196, -76 202, -78 232 C-80 256, -52 262, -48 242" stroke-width="2.4" />
-              <path d="M0 272 C-42 250, -88 258, -98 292 C-104 316, -78 332, -62 316" stroke-width="2.4" />
+      <!-- Titik-titik Cecek / Bunga di Cabang -->
+      <circle cx="0" cy="76" r="3" fill="currentColor" stroke="none" />
+      <circle cx="34" cy="144" r="2.6" fill="currentColor" stroke="none" />
+      <circle cx="-34" cy="144" r="2.6" fill="currentColor" stroke="none" />
+      <circle cx="64" cy="196" r="2.8" fill="currentColor" stroke="none" />
+      <circle cx="-64" cy="196" r="2.8" fill="currentColor" stroke="none" />
+      <circle cx="90" cy="252" r="2.8" fill="currentColor" stroke="none" />
+      <circle cx="-90" cy="252" r="2.8" fill="currentColor" stroke="none" />
 
-              <!-- Titik-titik Cecek / Bunga di Cabang -->
-              <circle cx="0" cy="76" r="3" fill="currentColor" stroke="none" />
-              <circle cx="34" cy="144" r="2.6" fill="currentColor" stroke="none" />
-              <circle cx="-34" cy="144" r="2.6" fill="currentColor" stroke="none" />
-              <circle cx="64" cy="196" r="2.8" fill="currentColor" stroke="none" />
-              <circle cx="-64" cy="196" r="2.8" fill="currentColor" stroke="none" />
-              <circle cx="90" cy="252" r="2.8" fill="currentColor" stroke="none" />
-              <circle cx="-90" cy="252" r="2.8" fill="currentColor" stroke="none" />
+      <!-- Gerbang / Pendopo Joglo di Bagian Bawah -->
+      <path d="M-46 336 L0 302 L46 336 Z" stroke-width="2.8" />
+      <path d="M-64 352 L0 314 L64 352" stroke-width="2.2" />
+      <path d="M-38 352 V400 H38 V352" stroke-width="2.4" />
+      <!-- Pintu Tengah & Jendela -->
+      <path d="M-12 400 V366 C-12 358, 12 358, 12 366 V400" stroke-width="2.2" />
+      <rect x="-28" y="366" width="10" height="18" rx="2" stroke-width="1.6" />
+      <rect x="18" y="366" width="10" height="18" rx="2" stroke-width="1.6" />
 
-              <!-- Gerbang / Pendopo Joglo di Bagian Bawah -->
-              <path d="M-46 336 L0 302 L46 336 Z" stroke-width="2.8" />
-              <path d="M-64 352 L0 314 L64 352" stroke-width="2.2" />
-              <path d="M-38 352 V400 H38 V352" stroke-width="2.4" />
-              <!-- Pintu Tengah & Jendela -->
-              <path d="M-12 400 V366 C-12 358, 12 358, 12 366 V400" stroke-width="2.2" />
-              <rect x="-28" y="366" width="10" height="18" rx="2" stroke-width="1.6" />
-              <rect x="18" y="366" width="10" height="18" rx="2" stroke-width="1.6" />
+      <!-- Umpak / Tangga Alas -->
+      <path d="M-56 400 H56" stroke-width="2.4" />
+      <path d="M-74 412 H74" stroke-width="1.8" />
 
-              <!-- Umpak / Tangga Alas -->
-              <path d="M-56 400 H56" stroke-width="2.4" />
-              <path d="M-74 412 H74" stroke-width="1.8" />
+      <!-- Tangkai Gapit (Pegangan Bawah) -->
+      <path d="M0 442 V506" stroke-width="4" />
+      <circle cx="0" cy="462" r="5" fill="currentColor" stroke="none" />
+    </g>
+  </svg>
 
-              <!-- Tangkai Gapit (Pegangan Bawah) -->
-              <path d="M0 442 V506" stroke-width="4" />
-              <circle cx="0" cy="462" r="5" fill="currentColor" stroke="none" />
-            </g>
-          </svg>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- KOLOM KIRI -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heritage-gold/20 border border-heritage-gold/40 text-heritage-goldLight text-xs font-semibold tracking-wider uppercase mb-5">
+          <i class="ph-fill ph-sparkle"></i>
+          <span>Grahatama Pustaka • Balai Layanan Perpustakaan DPAD DIY</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+          Ruang Koleksi Budaya &amp; Skripsi
+        </h2>
+        <p class="mt-5 text-base sm:text-lg text-heritage-cream/90 leading-relaxed font-normal">
+          "Ruang Koleksi Budaya, Nusantara, dan Skripsi di Grahatama Pustaka Balai Layanan Perpustakaan DPAD DIY adalah layanan ruang baca khusus yang menghimpun dan melestarikan bahan pustaka tentang kebudayaan (khususnya Jawa dan Yogyakarta), kekayaan wawasan kebangsaan Nusantara, serta karya tulis ilmiah akhir perguruan tinggi (skripsi, tesis, dan disertasi) sebagai rujukan riset serta pengembangan ilmu pengetahuan bagi pemustaka."
+        </p>
 
+        <!-- Quick Search Bar menuju Katalog -->
+        <form onsubmit="handleHeroSearch(event)" class="mt-8 bg-heritage-ivory p-2 rounded-2xl shadow-2xl border border-heritage-gold/50 flex flex-col sm:flex-row gap-2">
+          <div class="flex-1 flex items-center px-3.5 gap-2.5">
+            <i class="ph ph-magnifying-glass text-heritage-brownLight text-xl"></i>
+            <input id="hero-search-input" type="text" placeholder="Cari judul buku budaya, wawasan Nusantara, atau skripsi..." class="w-full py-2.5 bg-transparent text-heritage-brownDark placeholder-heritage-brownLight/60 focus:outline-none text-sm sm:text-base" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-green hover:bg-heritage-greenLight text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-md">
+            <span>Telusuri Katalog</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </form>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-            <!-- KOLOM KIRI -->
-            <div class="lg:col-span-7">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heritage-gold/20 border border-heritage-gold/40 text-heritage-goldLight text-xs font-semibold tracking-wider uppercase mb-5">
-                <i class="ph-fill ph-sparkle"></i>
-                <span>Grahatama Pustaka • Balai Layanan Perpustakaan DPAD DIY</span>
-              </div>
-              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
-                Ruang Koleksi Budaya & Skripsi
-              </h2>
-              <p class="mt-5 text-base sm:text-lg text-heritage-cream/90 leading-relaxed font-normal">
-                "Ruang Koleksi Budaya, Nusantara, dan Skripsi di Grahatama Pustaka Balai Layanan Perpustakaan DPAD DIY adalah layanan ruang baca khusus yang menghimpun dan melestarikan bahan pustaka tentang kebudayaan (khususnya Jawa dan Yogyakarta), kekayaan wawasan kebangsaan Nusantara, serta karya tulis ilmiah akhir perguruan tinggi (skripsi, tesis, dan disertasi) sebagai rujukan riset serta pengembangan ilmu pengetahuan bagi pemustaka."
-              </p>
-
-              <!-- Quick Search Bar menuju Katalog -->
-              <form onsubmit="handleHeroSearch(event)" class="mt-8 bg-heritage-ivory p-2 rounded-2xl shadow-2xl border border-heritage-gold/50 flex flex-col sm:flex-row gap-2">
-                <div class="flex-1 flex items-center px-3.5 gap-2.5">
-                  <i class="ph ph-magnifying-glass text-heritage-brownLight text-xl"></i>
-                  <input id="hero-search-input" type="text" placeholder="Cari judul buku budaya, wawasan Nusantara, atau skripsi..." class="w-full py-2.5 bg-transparent text-heritage-brownDark placeholder-heritage-brownLight/60 focus:outline-none text-sm sm:text-base" />
-                </div>
-                <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-green hover:bg-heritage-greenLight text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-md">
-                  <span>Telusuri Katalog</span>
-                  <i class="ph-bold ph-arrow-right"></i>
-                </button>
-              </form>
-
-              <!-- Quick Stats Live dari Database -->
-              <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-                  <div class="text-xs text-heritage-goldLight font-medium">Koleksi Katalog</div>
-                  <div id="stat-home-katalog" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-                  <div class="text-xs text-heritage-goldLight font-medium">E-book Digital</div>
-                  <div id="stat-home-ebook" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-                  <div class="text-xs text-heritage-goldLight font-medium">Panduan Pathfinder</div>
-                  <div id="stat-home-pathfinder" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-                  <div class="text-xs text-heritage-goldLight font-medium">Ulasan Resensi</div>
-                  <div id="stat-home-resensi" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- KOLOM KANAN -->
-            <div class="lg:col-span-5">
-              <div class="relative rounded-3xl overflow-hidden border-2 border-heritage-gold/60 shadow-2xl bg-heritage-brownDark group">
-                <img
-                  src="gamabar/gambar_beranda.png"
-                  alt="Ruang Koleksi Budaya, Nusantara, dan Skripsi"
-                  class="w-full h-[320px] sm:h-[400px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-heritage-brownDark/50 via-transparent to-transparent pointer-events-none"></div>
-              </div>
-            </div>
+        <!-- Quick Stats Live dari Database -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xs text-heritage-goldLight font-medium">Koleksi Katalog</div>
+            <div id="stat-home-katalog" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xs text-heritage-goldLight font-medium">E-book Digital</div>
+            <div id="stat-home-ebook" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xs text-heritage-goldLight font-medium">Panduan Pathfinder</div>
+            <div id="stat-home-pathfinder" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xs text-heritage-goldLight font-medium">Ulasan Resensi</div>
+            <div id="stat-home-resensi" class="font-serif text-2xl font-bold text-white mt-0.5">—</div>
           </div>
         </div>
       </div>
 
+      <!-- KOLOM KANAN -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl overflow-hidden border-2 border-heritage-gold/60 shadow-2xl bg-heritage-brownDark group">
+          <img
+            src="gamabar/gambar_beranda.png"
+            alt="Ruang Koleksi Budaya, Nusantara, dan Skripsi"
+            class="w-full h-[320px] sm:h-[400px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-heritage-brownDark/50 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
       <!-- Pilar Koleksi & Akses Cepat Layanan -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center max-w-2xl mx-auto mb-10">
