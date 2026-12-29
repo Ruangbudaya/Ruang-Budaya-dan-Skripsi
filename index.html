@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Digital — Ruang Koleksi Budaya & Skripsi | Grahatama Pustaka DPAD DIY</title>
+  <title>Katalog Digital — Ruang Koleksi Budaya, Nusantara, dan Skripsi | Grahatama Pustaka DPAD DIY</title>
   
   <!-- Google Fonts: Playfair Display (Editorial/Heritage) & Plus Jakarta Sans (Modern UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,19 +88,6 @@
     .editor-content h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0 0.25rem; }
     .editor-content a { color: #1B4332; text-decoration: underline; }
     .editor-content img { max-width: 100%; border-radius: 0.75rem; margin: 0.75rem 0; }
-
-    /* Background batik & gunungan emas full memenuhi Hero Banner */
-    .hero-gunungan-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.20;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-
   </style>
 </head>
 
@@ -184,7 +171,7 @@
           <div class="min-w-0">
             <p class="text-[11px] font-bold uppercase tracking-widest text-heritage-green truncate">Grahatama Pustaka • DPAD DIY</p>
             <h1 class="font-serif font-bold text-sm sm:text-base lg:text-[17px] text-heritage-brownDark leading-tight truncate">
-              Ruang Koleksi Budaya &amp; Skripsi
+              Ruang Koleksi Budaya, Nusantara &amp; Skripsi
             </h1>
           </div>
         </a>
@@ -1226,20 +1213,6 @@
                 </div>
 
                 <!-- Form Tambah/Edit E-book -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-  <div>
-    <span class="text-xs font-bold uppercase tracking-widest text-heritage-goldLight">Rak Buku Digital Interaktif</span>
-    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">KOLEKSI E-BOOK DIGITAL</h2>
-    <p class="mt-2 text-sm sm:text-base text-heritage-cream/85 max-w-2xl">
-      Akses buku digital, katalog terbitan, dan flipbook interaktif Ruang Koleksi Budaya, Nusantara, dan Skripsi dari mana saja.
-    </p>
-  </div>
-  <button id="ebook-quick-add-btn" type="button" onclick="openEbookFromPage()" class="hidden self-start md:self-auto px-4 py-2.5 rounded-xl bg-heritage-gold hover:bg-heritage-goldLight text-heritage-brownDark text-xs font-bold flex items-center gap-2 shadow-md transition">
-    <i class="ph-bold ph-plus"></i>
-    <span>Input E-book</span>
-  </button>
-</div>
-
                 <div id="ebook-form-container" class="hidden mb-8 p-6 rounded-2xl bg-heritage-cream border border-heritage-gold/50 space-y-4">
                   <div class="flex items-center justify-between border-b border-heritage-sand pb-3">
                     <h3 id="ebook-form-title" class="font-serif text-lg font-bold text-heritage-brownDark">Tambah E-book</h3>
@@ -1320,8 +1293,6 @@
                     </button>
                   </div>
                 </div>
-
-                
 
                 <!-- Banner Status Izin Tulis & Konflik Pathfinder -->
                 <div id="pf-write-status-banner" class="mb-5"></div>
@@ -1615,62 +1586,6 @@
                     <button onclick="openResensiForm()" class="px-4 py-2.5 rounded-xl bg-heritage-green text-white text-xs font-bold flex items-center gap-1.5">
                       <i class="ph-bold ph-plus"></i> Tambah Resensi
                     </button>
-                                    <!-- Pintasan Input Koleksi (Khusus Admin) -->
-                <div class="mt-6 pt-6 border-t border-heritage-sand">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                      <h3 class="font-serif text-lg font-bold text-heritage-brownDark">Pintasan Input Koleksi</h3>
-                      <p class="text-xs text-heritage-brownLight">Langsung buka formulir tambah data atau akses spreadsheet sumber tanpa pindah-pindah tab manual.</p>
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-                    <button type="button" onclick="quickOpenAdminInput('ebook')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
-                      <div class="flex items-center justify-between">
-                        <span class="w-10 h-10 rounded-xl bg-heritage-green/10 text-heritage-green flex items-center justify-center group-hover:bg-heritage-green group-hover:text-white transition">
-                          <i class="ph-bold ph-plus text-lg"></i>
-                        </span>
-                        <span class="text-[11px] font-bold text-heritage-green">E-book</span>
-                      </div>
-                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input E-book Baru</div>
-                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Simpan ke rak digital website.</p>
-                    </button>
-
-                    <button type="button" onclick="quickOpenAdminInput('pathfinder')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
-                      <div class="flex items-center justify-between">
-                        <span class="w-10 h-10 rounded-xl bg-heritage-brown/10 text-heritage-brown flex items-center justify-center group-hover:bg-heritage-brown group-hover:text-white transition">
-                          <i class="ph-bold ph-compass text-lg"></i>
-                        </span>
-                        <span class="text-[11px] font-bold text-heritage-brown">Sheets</span>
-                      </div>
-                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input Pathfinder</div>
-                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Kirim ke Google Spreadsheet.</p>
-                    </button>
-
-                    <button type="button" onclick="quickOpenAdminInput('resensi')" class="text-left p-4 rounded-2xl bg-heritage-cream hover:border-heritage-gold border border-heritage-sand transition group">
-                      <div class="flex items-center justify-between">
-                        <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center group-hover:bg-heritage-gold group-hover:text-heritage-brownDark transition">
-                          <i class="ph-bold ph-article text-lg"></i>
-                        </span>
-                        <span class="text-[11px] font-bold text-amber-900">Editor</span>
-                      </div>
-                      <div class="font-serif font-bold text-sm text-heritage-brownDark mt-3">Input Resensi Buku</div>
-                      <p class="text-[11px] text-heritage-brownLight mt-0.5">Tulis ulasan + sinkron Sheets.</p>
-                    </button>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1IXgWQpWWhLyOWTTeEdf55hEzR1UM0oNZChhFRH4QsoI/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-left p-4 rounded-2xl bg-heritage-brownDark text-heritage-ivory hover:bg-heritage-brown transition flex flex-col justify-between">
-                      <div class="flex items-center justify-between">
-                        <span class="w-10 h-10 rounded-xl bg-white/10 text-heritage-goldLight flex items-center justify-center">
-                          <i class="ph-bold ph-arrow-square-out text-lg"></i>
-                        </span>
-                        <span class="text-[11px] font-bold text-heritage-goldLight">Katalog</span>
-                      </div>
-                      <div class="font-serif font-bold text-sm text-white mt-3">Buka Sheet Katalog</div>
-                      <p class="text-[11px] text-heritage-cream/75 mt-0.5">Input koleksi utama di Sheets.</p>
-                    </a>
-                  </div>
-                </div>
-
                   </div>
                 </div>
 
@@ -2931,25 +2846,6 @@
       // Single Source of Truth: Seluruh data Pathfinder hanya bersumber dari Google Spreadsheet
       return AppState.pathfinder.sheetItems.filter(item => item.status === 'Terbit');
     }
-function syncPageAdminControls() {
-  const loggedIn = isAdminAuthenticated();
-  const ebookBtn = document.getElementById('ebook-quick-add-btn');
-  if (ebookBtn) {
-    ebookBtn.classList.toggle('hidden', !loggedIn);
-  }
-}
-
-function openEbookFromPage() {
-  if (!isAdminAuthenticated()) {
-    showToast('Akses ditolak: silakan login sebagai admin terlebih dahulu.', 'error');
-    navigateTo('admin');
-    return;
-  }
-  navigateTo('admin');
-  switchAdminTab('ebook');
-  openEbookForm();
-  document.getElementById('ebook-form-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
 
     function populatePathfinderFilters() {
       const items = getCombinedPathfinder();
@@ -4562,6 +4458,5 @@ function doPost(e) {
       syncAllModules(false);
     };
   </script>
-  
 </body>
 </html>
