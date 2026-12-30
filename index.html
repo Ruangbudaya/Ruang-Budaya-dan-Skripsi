@@ -2300,19 +2300,6 @@ GOOGLE_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzA8xX4J5CMMvlM
             records = sheetRes.records;
           }
 
-          function toImageUrl(url) {
-  const s = String(url || '').trim();
-  const m = s.match(/(?:\/file\/d\/|[?&]id=)([\w-]{20,})/);
-  if (m && s.includes('drive.google.com')) {
-    return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
-  }
-  return /^https?:\/\//i.test(s) ? s : '';
-}
-
-function toISODate(v) {
-  const d = new Date(v);
-  return !v || isNaN(d) ? v : d.toLocaleDateString('en-CA');
-}
 
           const mapped = mapPathfinderSheetRecords(headers, records);
           AppState.pathfinder.headers = headers;
@@ -2818,8 +2805,22 @@ function toISODate(v) {
       return '';
     }
 
-    function mapPathfinderSheetRecords(headers, records) {
-      return records.map((rec, idx) => {
+      function toImageUrl(url) {
+  const s = String(url || '').trim();
+  const m = s.match(/(?:\/file\/d\/|[?&]id=)([\w-]{20,})/);
+  if (m && s.includes('drive.google.com')) {
+    return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+  }
+  return /^https?:\/\//i.test(s) ? s : '';
+}
+
+function toISODate(v) {
+  const d = new Date(v);
+  return !v || isNaN(d) ? v : d.toLocaleDateString('en-CA');
+}
+
+function mapPathfinderSheetRecords(headers, records) {
+  return records.map((rec, idx) => {
         const rawId = pickFieldByKeywords(rec, headers, ['id', 'id pathfinder', 'kode', 'uid']);
         const title = pickFieldByKeywords(rec, headers, ['judul pathfinder', 'judul', 'title', 'topik']) || rec[headers[0]] || `Pathfinder #${idx + 1}`;
         const category = pickFieldByKeywords(rec, headers, ['kategori', 'tema', 'subjek', 'bidang']) || 'Panduan Umum';
