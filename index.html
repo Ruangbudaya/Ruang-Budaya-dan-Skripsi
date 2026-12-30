@@ -2910,9 +2910,8 @@ function mapPathfinderSheetRecords(headers, records) {
       grid.innerHTML = slice.map(item => `
         <article class="bg-heritage-ivory border border-heritage-sand rounded-3xl overflow-hidden shadow-heritage hover:-translate-y-1 hover:border-heritage-gold transition flex flex-col">
           ${item.cover ? `
-            <div class="h-44 bg-heritage-brownDark overflow-hidden">
-              <img src="${escapeHTML(item.cover)}" onerror="this.parentElement.style.display='none'" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />
-            </div>
+            <div class="<div class="h-96 bg-heritage-cream overflow-hidden"> overflow-hidden">
+            <img src="${escapeHTML(item.cover)}" onerror="this.parentElement.style.display='none'" alt="${escapeHTML(item.title)}" class="w-full h-full object-contain" /            </div>
           ` : `
             <div class="h-28 bg-gradient-to-r from-heritage-brownDark to-heritage-green p-5 flex items-end justify-between">
               <span class="px-3 py-1 rounded-full bg-white/15 text-heritage-goldLight text-xs font-bold">${escapeHTML(item.category)}</span>
