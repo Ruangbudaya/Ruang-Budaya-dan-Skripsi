@@ -4448,5 +4448,53 @@ function doPost(e) {
       syncAllModules(false);
     };
   </script>
+  <script>
+(function () {
+  // Kolom Link Heyzine di form
+  document.getElementById('res-cover').parentElement.insertAdjacentHTML('afterend', `
+    <div class="md:col-span-2">
+      <label class="block text-xs font-bold uppercase text-heritage-brown mb-1">Link Heyzine</label>
+      <input id="res-heyzine" type="url" placeholder="https://heyzine.com/flip-book/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-heritage-sand text-sm" />
+    </div>`);
+  const input = document.getElementById('res-heyzine');
+
+  // Baca dari Google Sheet
+  const petakan = mapResensiSheetRecords;
+  mapResensiSheetRecords = (headers, records) => petakan(headers, records).map(item => ({
+    ...item,
+    cover: toImageUrl(item.cover),
+    heyzine: pickFieldByKeywords(item.rawFields, headers, ['link heyzine', 'heyzine'])
+  }));
+
+  // Isi kolom saat tambah/edit
+  const bukaForm = openResensiForm;
+  openResensiForm = (id = null) => {
+    bukaForm(id);
+    const item = getAllMergedAdminResensi().find(i => i.id === id);
+    input.value = item?.heyzine || '';
+  };
+
+  // Ikut dikirim saat disimpan
+  const kirim = pushRecordToGoogleSheet;
+  pushRecordToGoogleSheet = (modul, operasi, data) => {
+    if (modul === 'resensi' && operasi === 'upsert' && data.heyzine === undefined) {
+      data.heyzine = input.value.trim();
+      data.cover = toImageUrl(data.cover);
+    }
+    return kirim(modul, operasi, data);
+  };
+
+  // Tombol Baca Flipbook di detail resensi
+  const bukaDetail = openResensiDetail;
+  openResensiDetail = id => {
+    bukaDetail(id);
+    const item = [...AppState.resensi.sheetItems, ...AppState.resensi.localItems].find(i => i.id === id);
+    const tombol = document.querySelector('#detail-modal-body button[onclick^="copyShareLink"]');
+    if (tombol && /^https?:\/\//i.test(item?.heyzine || '')) {
+      tombol.insertAdjacentHTML('beforebegin', `<a href="${escapeHTML(item.heyzine)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-heritage-green text-white text-xs font-bold">Baca Flipbook</a>`);
+    }
+  };
+})();
+</script>
 </body>
 </html>
