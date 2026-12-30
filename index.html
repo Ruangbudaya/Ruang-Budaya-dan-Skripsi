@@ -2825,9 +2825,9 @@ function toISODate(v) {
         const category = pickFieldByKeywords(rec, headers, ['kategori', 'tema', 'subjek', 'bidang']) || 'Panduan Umum';
         const description = pickFieldByKeywords(rec, headers, ['deskripsi', 'ringkasan', 'keterangan', 'abstrak']) || '';
         const keywords = pickFieldByKeywords(rec, headers, ['kata kunci', 'keyword', 'tag']) || '';
-const date = toISODate(pickFieldByKeywords(rec, headers, ['tanggal', 'tanggal publikasi', 'tahun', 'date']));
+        const date = toISODate(pickFieldByKeywords(rec, headers, ['tanggal', 'tanggal publikasi', 'tahun', 'date']));
         const link = pickFieldByKeywords(rec, headers, ['tautan', 'link', 'url', 'dokumen', 'pdf', 'file']) || '';
-const cover = toImageUrl(pickFieldByKeywords(rec, headers, ['cover', 'gambar', 'thumbnail', 'foto']));
+        const cover = toImageUrl(pickFieldByKeywords(rec, headers, ['cover', 'gambar', 'thumbnail', 'foto']));
         const references = pickFieldByKeywords(rec, headers, ['referensi', 'sumber', 'daftar pustaka', 'daftar referensi']) || '';
         const statusRaw = pickFieldByKeywords(rec, headers, ['status', 'status publikasi']);
         const status = ['Draft', 'Nonaktif', 'Terbit'].includes(statusRaw) ? statusRaw : 'Terbit';
