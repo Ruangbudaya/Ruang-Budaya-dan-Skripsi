@@ -2869,7 +2869,7 @@ function mapPathfinderSheetRecords(headers, records) {
         categories.map(c => `<option value="${escapeHTML(c)}" ${c === current ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('');
     }
 
-    function renderPathfinderList() {
+        function renderPathfinderList() {
       const query = (document.getElementById('search-pathfinder')?.value || '').toLowerCase().trim();
       const cat = document.getElementById('filter-pathfinder-cat')?.value || '';
       const sort = document.getElementById('sort-pathfinder')?.value || 'newest';
@@ -2894,6 +2894,8 @@ function mapPathfinderSheetRecords(headers, records) {
       const slice = items.slice(start, start + AppState.pathfinder.perPage);
 
       const grid = document.getElementById('pathfinder-grid');
+      const pagEl = document.getElementById('pathfinder-pagination');
+
       if (slice.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-heritage-ivory border border-heritage-sand rounded-3xl p-10 text-center">
@@ -2902,58 +2904,11 @@ function mapPathfinderSheetRecords(headers, records) {
             <p class="text-xs text-heritage-brownLight mt-1">Silakan ubah kata kunci pencarian atau klik tombol Sinkronkan di atas.</p>
           </div>
         `;
-        document.getElementById('pathfinder-pagination').innerHTML = '';
+        pagEl.innerHTML = '';
         return;
       }
 
       grid.innerHTML = slice.map(item => `
-        <article class="bg-heritage-ivory border border-heritage-sand rounded-3xl overflow-hidden shadow-heritage hover:-translate-y-1 hover:border-heritage-gold transition flex flex-col">
-          ${item.cover ? `
-            <div class="<div class="h-96 bg-heritage-cream overflow-hidden"> overflow-hidden">
-            <img src="${escapeHTML(item.cover)}" onerror="this.parentElement.style.display='none'" alt="${escapeHTML(item.title)}" class="w-full h-full object-contain" /            </div>
-          ` : `
-            <div class="h-28 bg-gradient-to-r from-heritage-brownDark to-heritage-green p-5 flex items-end justify-between">
-              <span class="px-3 py-1 rounded-full bg-white/15 text-heritage-goldLight text-xs font-bold">${escapeHTML(item.category)}</span>
-              <i class="ph-duotone ph-compass text-3xl text-heritage-gold/70"></i>
-            </div>
-          `}
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 text-xs text-heritage-brownLight mb-2">
-                <span class="font-bold text-heritage-green">${escapeHTML(item.category)}</span>
-                ${item.date ? `<span>${escapeHTML(item.date)}</span>` : ''}
-              </div>
-              <h3 class="font-serif text-lg font-bold text-heritage-brownDark leading-snug">${escapeHTML(item.title)}</h3>
-              ${item.description ? `<p class="text-xs sm:text-sm text-heritage-brownLight mt-2 line-clamp-3 leading-relaxed">${escapeHTML(item.description)}</p>` : ''}
-              ${item.keywords ? `
-                <div class="mt-3 flex flex-wrap gap-1.5">
-                  ${item.keywords.split(',').slice(0, 4).map(kw => `<span class="px-2.5 py-0.5 rounded-lg bg-heritage-cream border border-heritage-sand text-[11px] text-heritage-brown">#${escapeHTML(kw.trim())}</span>`).join('')}
-                </div>
-              ` : ''}
-            </div>
-            <div class="mt-5 pt-4 border-t border-heritage-sand">
-              <button onclick="openPathfinderDetail('${escapeHTML(item.id)}')" class="w-full py-2.5 px-4 rounded-xl bg-heritage-brown hover:bg-heritage-brownDark text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                <span>LIHAT PATHFINDER</span>
-                <i class="ph-bold ph-arrow-right"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-
-      // Pagination
-          grid.innerHTML = slice.map(item => `
-        <button type="button" onclick="openPathfinderDetail('${escapeHTML(item.id)}')" class="text-left flex flex-col group">
-          <span class="relative block w-full aspect-[3/4] rounded-2xl overflow-hidden border border-heritage-sand bg-heritage-brownDark shadow-heritage group-hover:border-heritage-gold transition">
-            <span class="absolute inset-0 flex items-center justify-center p-4 text-center font-serif font-bold text-heritage-goldLight">${escapeHTML(item.title)}</span>
-            ${item.cover ? `<img src="${escapeHTML(item.cover)}" onerror="this.remove()" alt="${escapeHTML(item.title)}" class="absolute inset-0 w-full h-full object-contain bg-heritage-cream" />` : ''}
-          </span>
-          <span class="mt-3 font-serif font-bold text-sm sm:text-base text-heritage-brownDark leading-snug group-hover:text-heritage-green">${escapeHTML(item.title)}</span>
-        </button>
-      `).join('');
-      }
-    }
-      grid.innerHTML = slice.map(item => `
         <button type="button" onclick="openPathfinderDetail('${escapeHTML(item.id)}')" class="text-left flex flex-col group">
           <span class="relative block w-full aspect-[3/4] rounded-2xl overflow-hidden border border-heritage-sand bg-heritage-brownDark shadow-heritage group-hover:border-heritage-gold transition">
             <span class="absolute inset-0 flex items-center justify-center p-4 text-center font-serif font-bold text-heritage-goldLight">${escapeHTML(item.title)}</span>
@@ -2963,16 +2918,11 @@ function mapPathfinderSheetRecords(headers, records) {
         </button>
       `).join('');
 
-      // Pagination
-      const pagEl = document.getElementById('pathfinder-pagination');
-      if (totalPages <= 1) {
-        pagEl.innerHTML = '';
-      } else {
-        pagEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
-          <button onclick="AppState.pathfinder.page=${p};renderPathfinderList()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${p === AppState.pathfinder.page ? 'bg-heritage-brown text-white border-heritage-brown' : 'bg-white text-heritage-brown border-heritage-sand'}">${p}</button>
-        `).join('');
-      }
+      pagEl.innerHTML = totalPages <= 1 ? '' : Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+        <button onclick="AppState.pathfinder.page=${p};renderPathfinderList()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${p === AppState.pathfinder.page ? 'bg-heritage-brown text-white border-heritage-brown' : 'bg-white text-heritage-brown border-heritage-sand'}">${p}</button>
+      `).join('');
     }
+    
     function openPathfinderDetail(itemId) {
       const item = AppState.pathfinder.sheetItems.find(i => i.id === itemId);
       if (!item) return;
