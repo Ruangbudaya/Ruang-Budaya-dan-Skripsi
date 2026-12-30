@@ -2953,7 +2953,26 @@ function mapPathfinderSheetRecords(headers, records) {
       `).join('');
       }
     }
+      grid.innerHTML = slice.map(item => `
+        <button type="button" onclick="openPathfinderDetail('${escapeHTML(item.id)}')" class="text-left flex flex-col group">
+          <span class="relative block w-full aspect-[3/4] rounded-2xl overflow-hidden border border-heritage-sand bg-heritage-brownDark shadow-heritage group-hover:border-heritage-gold transition">
+            <span class="absolute inset-0 flex items-center justify-center p-4 text-center font-serif font-bold text-heritage-goldLight">${escapeHTML(item.title)}</span>
+            ${item.cover ? `<img src="${escapeHTML(item.cover)}" onerror="this.remove()" alt="${escapeHTML(item.title)}" class="absolute inset-0 w-full h-full object-contain bg-heritage-cream" />` : ''}
+          </span>
+          <span class="mt-3 font-serif font-bold text-sm sm:text-base text-heritage-brownDark leading-snug group-hover:text-heritage-green">${escapeHTML(item.title)}</span>
+        </button>
+      `).join('');
 
+      // Pagination
+      const pagEl = document.getElementById('pathfinder-pagination');
+      if (totalPages <= 1) {
+        pagEl.innerHTML = '';
+      } else {
+        pagEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+          <button onclick="AppState.pathfinder.page=${p};renderPathfinderList()" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${p === AppState.pathfinder.page ? 'bg-heritage-brown text-white border-heritage-brown' : 'bg-white text-heritage-brown border-heritage-sand'}">${p}</button>
+        `).join('');
+      }
+    }
     function openPathfinderDetail(itemId) {
       const item = AppState.pathfinder.sheetItems.find(i => i.id === itemId);
       if (!item) return;
@@ -2975,7 +2994,7 @@ function mapPathfinderSheetRecords(headers, records) {
 
       document.getElementById('detail-modal-body').innerHTML = `
         <div class="space-y-5">
-          ${item.cover ? `<img src="${escapeHTML(item.cover)}" onerror="this.style.display='none'" class="w-full max-h-64 object-cover rounded-2xl border border-heritage-sand" />` : ''}
+          ${item.cover ? `<img src="${escapeHTML(item.cover)}" onerror="this.style.display='none'" class="w-full max-h-[70vh] object-contain rounded-2xl border border-heritage-sand" />` : ''}
           <div>
             <div class="flex flex-wrap items-center gap-2 text-xs text-heritage-brownLight">
               <span class="px-3 py-1 rounded-full bg-heritage-green/10 text-heritage-green font-bold">${escapeHTML(item.category)}</span>
